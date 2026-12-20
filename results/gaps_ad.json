@@ -1,0 +1,585 @@
+{
+  "gaps": "A-D structural metrics + paired stats",
+  "data": "simulated STEM-like atomic lattice, NOT real microscope data",
+  "protocol": {
+    "test_seeds": "2000-2089",
+    "n_images": 90,
+    "doses": [
+      15,
+      40,
+      100
+    ],
+    "segmentation": "GT mask clean>0.35, pred mask output>0.35, threshold fixed = detect() threshold, not tuned on test",
+    "detection": "local maxima >0.35, greedy match tol 3 px to true atom centres",
+    "spacing": "median nearest-neighbour distance, detected vs true atoms",
+    "stats": "paired per-image bootstrap 95% CI seed7 4000 reps, Wilcoxon signed-rank, sign test, Cohen dz"
+  },
+  "summary": {
+    "B0_raw": {
+      "psnr": 25.2162,
+      "ssim": 0.9179,
+      "mae": 0.0516,
+      "dice": 0.8602,
+      "iou": 0.7588,
+      "seg_precision": 0.8565,
+      "seg_recall": 0.864,
+      "det_precision": 0.9613,
+      "det_recall": 1.0,
+      "det_f1": 0.9794,
+      "loc_error_px": 0.8344,
+      "count_abs_error": 3.2889,
+      "count_signed_error": 3.2889,
+      "spacing_abs_error_px": 0.5927,
+      "n": 90,
+      "det_totals": {
+        "tp": 6712,
+        "fp": 296,
+        "fn": 0
+      },
+      "det_micro_precision": 0.9578,
+      "det_micro_recall": 1.0
+    },
+    "B1_gaussian": {
+      "psnr": 31.3802,
+      "ssim": 0.9795,
+      "mae": 0.022,
+      "dice": 0.9427,
+      "iou": 0.8925,
+      "seg_precision": 0.9412,
+      "seg_recall": 0.9443,
+      "det_precision": 1.0,
+      "det_recall": 1.0,
+      "det_f1": 1.0,
+      "loc_error_px": 0.5316,
+      "count_abs_error": 0.0,
+      "count_signed_error": 0.0,
+      "spacing_abs_error_px": 0.2894,
+      "n": 90,
+      "det_totals": {
+        "tp": 6712,
+        "fp": 0,
+        "fn": 0
+      },
+      "det_micro_precision": 1.0,
+      "det_micro_recall": 1.0
+    },
+    "B2_median": {
+      "psnr": 29.1023,
+      "ssim": 0.9648,
+      "mae": 0.0279,
+      "dice": 0.9006,
+      "iou": 0.8203,
+      "seg_precision": 0.9614,
+      "seg_recall": 0.8476,
+      "det_precision": 0.6269,
+      "det_recall": 1.0,
+      "det_f1": 0.7702,
+      "loc_error_px": 0.6132,
+      "count_abs_error": 44.6667,
+      "count_signed_error": 44.6667,
+      "spacing_abs_error_px": 11.5469,
+      "n": 90,
+      "det_totals": {
+        "tp": 6712,
+        "fp": 4020,
+        "fn": 0
+      },
+      "det_micro_precision": 0.6254,
+      "det_micro_recall": 1.0
+    },
+    "B3_haar_wavelet": {
+      "psnr": 27.1481,
+      "ssim": 0.9471,
+      "mae": 0.0367,
+      "dice": 0.8732,
+      "iou": 0.7766,
+      "seg_precision": 0.875,
+      "seg_recall": 0.8714,
+      "det_precision": 0.7978,
+      "det_recall": 1.0,
+      "det_f1": 0.8839,
+      "loc_error_px": 0.8276,
+      "count_abs_error": 20.4333,
+      "count_signed_error": 20.4333,
+      "spacing_abs_error_px": 4.2803,
+      "n": 90,
+      "det_totals": {
+        "tp": 6712,
+        "fp": 1839,
+        "fn": 0
+      },
+      "det_micro_precision": 0.7849,
+      "det_micro_recall": 1.0
+    },
+    "P1_dose_adaptive": {
+      "psnr": 33.0429,
+      "ssim": 0.9854,
+      "mae": 0.0194,
+      "dice": 0.9461,
+      "iou": 0.8981,
+      "seg_precision": 0.9245,
+      "seg_recall": 0.9689,
+      "det_precision": 1.0,
+      "det_recall": 1.0,
+      "det_f1": 1.0,
+      "loc_error_px": 0.4661,
+      "count_abs_error": 0.0,
+      "count_signed_error": 0.0,
+      "spacing_abs_error_px": 0.2703,
+      "n": 90,
+      "det_totals": {
+        "tp": 6712,
+        "fp": 0,
+        "fn": 0
+      },
+      "det_micro_precision": 1.0,
+      "det_micro_recall": 1.0
+    },
+    "Agent_estimated_dose": {
+      "psnr": 33.0716,
+      "ssim": 0.9857,
+      "mae": 0.0194,
+      "dice": 0.9459,
+      "iou": 0.8978,
+      "seg_precision": 0.9238,
+      "seg_recall": 0.9691,
+      "det_precision": 1.0,
+      "det_recall": 1.0,
+      "det_f1": 1.0,
+      "loc_error_px": 0.4678,
+      "count_abs_error": 0.0,
+      "count_signed_error": 0.0,
+      "spacing_abs_error_px": 0.2759,
+      "n": 90,
+      "det_totals": {
+        "tp": 6712,
+        "fp": 0,
+        "fn": 0
+      },
+      "det_micro_precision": 1.0,
+      "det_micro_recall": 1.0
+    }
+  },
+  "paired_stats": {
+    "Agent_estimated_dose_minus_B1_gaussian": {
+      "psnr": {
+        "n": 90,
+        "mean_diff": 1.691407,
+        "bootstrap_95ci": [
+          1.551182,
+          1.832381
+        ],
+        "wilcoxon_p": 1.7437900167092118e-16,
+        "sign_test": {
+          "wins": 90,
+          "losses": 0,
+          "ties": 0,
+          "p": 1.6155871338926322e-27
+        },
+        "cohen_dz": 2.4835,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "ssim": {
+        "n": 90,
+        "mean_diff": 0.006176,
+        "bootstrap_95ci": [
+          0.006011,
+          0.006355
+        ],
+        "wilcoxon_p": 1.7437900167092118e-16,
+        "sign_test": {
+          "wins": 90,
+          "losses": 0,
+          "ties": 0,
+          "p": 1.6155871338926322e-27
+        },
+        "cohen_dz": 7.2136,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "mae": {
+        "n": 90,
+        "mean_diff": -0.002595,
+        "bootstrap_95ci": [
+          -0.002747,
+          -0.002461
+        ],
+        "wilcoxon_p": 1.7437900167092118e-16,
+        "sign_test": {
+          "wins": 0,
+          "losses": 90,
+          "ties": 0,
+          "p": 1.6155871338926322e-27
+        },
+        "cohen_dz": -3.7079,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "dice": {
+        "n": 90,
+        "mean_diff": 0.00317,
+        "bootstrap_95ci": [
+          0.001722,
+          0.004734
+        ],
+        "wilcoxon_p": 0.0004893372073175894,
+        "sign_test": {
+          "wins": 54,
+          "losses": 36,
+          "ties": 0,
+          "p": 0.07254953219246177
+        },
+        "cohen_dz": 0.4428,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "iou": {
+        "n": 90,
+        "mean_diff": 0.005307,
+        "bootstrap_95ci": [
+          0.002743,
+          0.008049
+        ],
+        "wilcoxon_p": 0.0006688757211996169,
+        "sign_test": {
+          "wins": 54,
+          "losses": 36,
+          "ties": 0,
+          "p": 0.07254953219246177
+        },
+        "cohen_dz": 0.4211,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "det_f1": {
+        "n": 90,
+        "mean_diff": 0.0,
+        "bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "wilcoxon_p": null,
+        "sign_test": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 90,
+          "p": null
+        },
+        "cohen_dz": null,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "count_abs_error": {
+        "n": 90,
+        "mean_diff": 0.0,
+        "bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "wilcoxon_p": null,
+        "sign_test": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 90,
+          "p": null
+        },
+        "cohen_dz": null,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "spacing_abs_error_px": {
+        "n": 90,
+        "mean_diff": -0.013506,
+        "bootstrap_95ci": [
+          -0.044668,
+          0.017855
+        ],
+        "wilcoxon_p": 0.3212433964287511,
+        "sign_test": {
+          "wins": 13,
+          "losses": 21,
+          "ties": 56,
+          "p": 0.22948101302608848
+        },
+        "cohen_dz": -0.0916,
+        "note": "paired per-image, same frozen images both methods"
+      }
+    },
+    "P1_dose_adaptive_minus_B1_gaussian": {
+      "psnr": {
+        "n": 90,
+        "mean_diff": 1.662639,
+        "bootstrap_95ci": [
+          1.5141,
+          1.811259
+        ],
+        "wilcoxon_p": 1.7437900167092118e-16,
+        "sign_test": {
+          "wins": 90,
+          "losses": 0,
+          "ties": 0,
+          "p": 1.6155871338926322e-27
+        },
+        "cohen_dz": 2.3186,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "ssim": {
+        "n": 90,
+        "mean_diff": 0.005917,
+        "bootstrap_95ci": [
+          0.005805,
+          0.006038
+        ],
+        "wilcoxon_p": 1.7437900167092118e-16,
+        "sign_test": {
+          "wins": 90,
+          "losses": 0,
+          "ties": 0,
+          "p": 1.6155871338926322e-27
+        },
+        "cohen_dz": 10.3577,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "mae": {
+        "n": 90,
+        "mean_diff": -0.002586,
+        "bootstrap_95ci": [
+          -0.00276,
+          -0.002429
+        ],
+        "wilcoxon_p": 1.7437900167092118e-16,
+        "sign_test": {
+          "wins": 0,
+          "losses": 90,
+          "ties": 0,
+          "p": 1.6155871338926322e-27
+        },
+        "cohen_dz": -3.2139,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "dice": {
+        "n": 90,
+        "mean_diff": 0.003402,
+        "bootstrap_95ci": [
+          0.001815,
+          0.0051
+        ],
+        "wilcoxon_p": 0.0006031483155009311,
+        "sign_test": {
+          "wins": 57,
+          "losses": 33,
+          "ties": 0,
+          "p": 0.014866752945626234
+        },
+        "cohen_dz": 0.4322,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "iou": {
+        "n": 90,
+        "mean_diff": 0.005685,
+        "bootstrap_95ci": [
+          0.002893,
+          0.008681
+        ],
+        "wilcoxon_p": 0.0007304516059253112,
+        "sign_test": {
+          "wins": 57,
+          "losses": 33,
+          "ties": 0,
+          "p": 0.014866752945626234
+        },
+        "cohen_dz": 0.4101,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "det_f1": {
+        "n": 90,
+        "mean_diff": 0.0,
+        "bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "wilcoxon_p": null,
+        "sign_test": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 90,
+          "p": null
+        },
+        "cohen_dz": null,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "count_abs_error": {
+        "n": 90,
+        "mean_diff": 0.0,
+        "bootstrap_95ci": [
+          0.0,
+          0.0
+        ],
+        "wilcoxon_p": null,
+        "sign_test": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 90,
+          "p": null
+        },
+        "cohen_dz": null,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "spacing_abs_error_px": {
+        "n": 90,
+        "mean_diff": -0.019042,
+        "bootstrap_95ci": [
+          -0.049418,
+          0.010869
+        ],
+        "wilcoxon_p": 0.14769326501223282,
+        "sign_test": {
+          "wins": 10,
+          "losses": 23,
+          "ties": 57,
+          "p": 0.03508203336969018
+        },
+        "cohen_dz": -0.1311,
+        "note": "paired per-image, same frozen images both methods"
+      }
+    },
+    "Agent_estimated_dose_minus_B0_raw": {
+      "psnr": {
+        "n": 90,
+        "mean_diff": 7.855397,
+        "bootstrap_95ci": [
+          7.695727,
+          8.020436
+        ],
+        "wilcoxon_p": 1.7437900167092118e-16,
+        "sign_test": {
+          "wins": 90,
+          "losses": 0,
+          "ties": 0,
+          "p": 1.6155871338926322e-27
+        },
+        "cohen_dz": 9.9438,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "ssim": {
+        "n": 90,
+        "mean_diff": 0.067839,
+        "bootstrap_95ci": [
+          0.058848,
+          0.077404
+        ],
+        "wilcoxon_p": 1.7437900167092118e-16,
+        "sign_test": {
+          "wins": 90,
+          "losses": 0,
+          "ties": 0,
+          "p": 1.6155871338926322e-27
+        },
+        "cohen_dz": 1.519,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "mae": {
+        "n": 90,
+        "mean_diff": -0.032207,
+        "bootstrap_95ci": [
+          -0.035095,
+          -0.029477
+        ],
+        "wilcoxon_p": 1.7437900167092118e-16,
+        "sign_test": {
+          "wins": 0,
+          "losses": 90,
+          "ties": 0,
+          "p": 1.6155871338926322e-27
+        },
+        "cohen_dz": -2.3716,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "dice": {
+        "n": 90,
+        "mean_diff": 0.085683,
+        "bootstrap_95ci": [
+          0.077494,
+          0.094236
+        ],
+        "wilcoxon_p": 1.7437900167092118e-16,
+        "sign_test": {
+          "wins": 90,
+          "losses": 0,
+          "ties": 0,
+          "p": 1.6155871338926322e-27
+        },
+        "cohen_dz": 2.1063,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "iou": {
+        "n": 90,
+        "mean_diff": 0.138997,
+        "bootstrap_95ci": [
+          0.127287,
+          0.151142
+        ],
+        "wilcoxon_p": 1.7437900167092118e-16,
+        "sign_test": {
+          "wins": 90,
+          "losses": 0,
+          "ties": 0,
+          "p": 1.6155871338926322e-27
+        },
+        "cohen_dz": 2.3952,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "det_f1": {
+        "n": 90,
+        "mean_diff": 0.020607,
+        "bootstrap_95ci": [
+          0.01455,
+          0.027247
+        ],
+        "wilcoxon_p": 1.726772765612998e-06,
+        "sign_test": {
+          "wins": 30,
+          "losses": 0,
+          "ties": 60,
+          "p": 1.862645149230957e-09
+        },
+        "cohen_dz": 0.6717,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "count_abs_error": {
+        "n": 90,
+        "mean_diff": -3.288889,
+        "bootstrap_95ci": [
+          -4.344722,
+          -2.322222
+        ],
+        "wilcoxon_p": 1.517513194904458e-06,
+        "sign_test": {
+          "wins": 0,
+          "losses": 30,
+          "ties": 60,
+          "p": 1.862645149230957e-09
+        },
+        "cohen_dz": -0.6713,
+        "note": "paired per-image, same frozen images both methods"
+      },
+      "spacing_abs_error_px": {
+        "n": 90,
+        "mean_diff": -0.316798,
+        "bootstrap_95ci": [
+          -0.423768,
+          -0.219224
+        ],
+        "wilcoxon_p": 3.026854533909273e-07,
+        "sign_test": {
+          "wins": 17,
+          "losses": 53,
+          "ties": 20,
+          "p": 1.919969240032143e-05
+        },
+        "cohen_dz": -0.6323,
+        "note": "paired per-image, same frozen images both methods"
+      }
+    }
+  },
+  "honest_notes": [
+    "Atom detection F1 saturates at 1.000 for B1/P1/Agent: ceiling, does not separate them; Dice/IoU and MAE do separate.",
+    "Segmentation mask is threshold-derived from simulated clean image, not expert annotation.",
+    "Spacing estimator bias (~12.2 vs 14 px nominal) remains; spacing_abs_error here is vs true-atom median NN, not nominal 14."
+  ],
+  "runtime_seconds": 9.58
+}

@@ -1,0 +1,6 @@
+# Judge audit, behave like a judge
+Official requirements checked 17 Dec 2026: submission page requires about 2 minute video, 1 to 2 page summary, publicly accessible code link with README, one form per team per challenge, deadline 17 Dec 2026 11:59 PM EST. Organiser email adds public links, only Miro board challenges prize eligible, no confirmation email.
+What judges expect from winners and themes: usable tool for microscopists, real data or physics, clear demo, AI agents and autonomous experiment angle, open code, honest measured comparison.
+Gaps found and filled locally: no GUI, filled with demo/index.html dose slider before/after trace metrics. No agent, filled with rule-based dose-estimation agent, traces, evaluation. Weak speakable numbers, updated brief and video script. Claims without evidence, ledger updated.
+Gaps that cannot be filled locally: simulated data not real STEM, no deep model comparison, atom F1 ceiling, exact Miro challenge title unverified, public GitHub link needs her approval, video recording and form submission are hers.
+Honest judge estimate: strong solo measured package, weak on real data and team scale. Prize chance depends mainly on exact Miro challenge fit and public submission completeness, not on claiming more than measured.

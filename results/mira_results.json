@@ -1,0 +1,99 @@
+{
+  "system": "MIRA-lite evidence-constrained agent + MAT-GUARD auditor, simulated data only, no LLM call",
+  "claim_test": {
+    "images": 90,
+    "claims": 540,
+    "mira_skeptic": {
+      "precision": 1.0,
+      "recall": 0.8111,
+      "f1": 0.8957,
+      "false_claim_catch_rate": 1.0
+    },
+    "naive_accept_all_baseline": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667,
+      "false_claim_catch_rate": 0.0
+    },
+    "oracle_note": "ground truth used only by evaluator to score verdicts"
+  },
+  "calibration": {
+    "bins": [
+      {
+        "bin": "0.6-0.7",
+        "n": 4,
+        "mean_confidence": 0.695,
+        "accuracy": 0.0
+      },
+      {
+        "bin": "0.7-0.8",
+        "n": 47,
+        "mean_confidence": 0.716,
+        "accuracy": 0.0
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 188,
+        "mean_confidence": 0.83,
+        "accuracy": 1.0
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 301,
+        "mean_confidence": 0.945,
+        "accuracy": 1.0
+      }
+    ],
+    "ece": 0.0393
+  },
+  "literature_retrieval": {
+    "local_papers": 6,
+    "known_query_accuracy_at_1": 1.0,
+    "note": "keyword retrieval over local cited list, no invented citations"
+  },
+  "mat_guard_cross_condition": {
+    "in_distribution": {
+      "n": 30,
+      "psnr_mean": 33.2,
+      "atom_f1_mean": 1.0,
+      "auditor_flag_rate": 0.167
+    },
+    "low_dose_8": {
+      "n": 30,
+      "psnr_mean": 28.09,
+      "atom_f1_mean": 1.0,
+      "auditor_flag_rate": 1.0
+    },
+    "high_read_noise": {
+      "n": 30,
+      "psnr_mean": 31.86,
+      "atom_f1_mean": 1.0,
+      "auditor_flag_rate": 1.0
+    },
+    "blurred": {
+      "n": 30,
+      "psnr_mean": 31.21,
+      "atom_f1_mean": 1.0,
+      "auditor_flag_rate": 1.0
+    },
+    "contrast_shift": {
+      "n": 30,
+      "psnr_mean": 22.41,
+      "atom_f1_mean": 1.0,
+      "auditor_flag_rate": 1.0
+    }
+  },
+  "ood_threshold_validation_95pct": 0.082,
+  "sample_evidence_chain": {
+    "claim": "atom count is about 76",
+    "evidence": {
+      "measured": 76.0,
+      "tolerance": 6.08
+    },
+    "supported": true,
+    "confidence": 0.95,
+    "literature": "Zhang et al. 2024, denoising before STEM recognition, Gaussian and NLM filters",
+    "cannot_conclude": "chemical identity, real specimen structure, or anything beyond simulated lattice measurements"
+  },
+  "runtime_seconds": 7.93
+}

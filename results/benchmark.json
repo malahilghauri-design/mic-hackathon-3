@@ -1,0 +1,399 @@
+{
+  "benchmark": "MICRO-SHERLOCK reproducible benchmark v2",
+  "data": "simulated STEM-like, NOT real microscope data",
+  "protocol": {
+    "test_seeds": "2000-2089",
+    "test_images": 90,
+    "doses": [
+      15,
+      40,
+      100
+    ],
+    "validation_seeds": "1000-1029 (calibration mapping only)",
+    "cross_condition_seeds": "3000-3029, n=30/condition",
+    "thresholds_fixed_before_test": "skeptic tolerances in src/mira.py; OOD threshold 0.082 from validation 95th pct (prior round)",
+    "accuracy_definition": "fraction of claims whose skeptic verdict (supported/rejected) equals ground-truth truth label; decided_accuracy excludes uncertain abstentions"
+  },
+  "independent_psnr_verification": {
+    "agent": {
+      "psnr_db": 33.0716,
+      "ssim": 0.9857,
+      "mae": 0.0194,
+      "n": 90
+    },
+    "gaussian_b1": {
+      "psnr_db": 31.3802,
+      "ssim": 0.9795,
+      "mae": 0.022,
+      "n": 90
+    },
+    "raw": {
+      "psnr_db": 25.2162,
+      "ssim": 0.9179,
+      "mae": 0.05161,
+      "n": 90
+    },
+    "stored_agent_psnr": 33.07161822804965,
+    "stored_b1_psnr": 31.380211031821254,
+    "agent_psnr_abs_diff_vs_stored": 1.8e-05,
+    "b1_psnr_abs_diff_vs_stored": 1.1e-05,
+    "peak": 1.2,
+    "note": "independent reimplementation; peak=1.2 because clean clipped to [0,1.2]; PSNR is reconstruction quality, not scientific correctness"
+  },
+  "downstream_measurement": {
+    "atom_count_abs_error": 0.0,
+    "spacing_abs_error_px": 0.2759,
+    "atom_f1": 1.0
+  },
+  "false_claim_suite": {
+    "total_claims": 900,
+    "true_claims": 360,
+    "false_claims": 540,
+    "by_type": {
+      "false_atom_count_deflated_35pct": {
+        "n": 90,
+        "truth": false,
+        "supported_rate": 0.0,
+        "catch_rate_if_false": 1.0,
+        "mean_confidence": 0.95
+      },
+      "false_atom_count_inflated_35pct": {
+        "n": 90,
+        "truth": false,
+        "supported_rate": 0.0,
+        "catch_rate_if_false": 1.0,
+        "mean_confidence": 0.95
+      },
+      "false_atom_count_near_tolerance_12pct": {
+        "n": 90,
+        "truth": false,
+        "supported_rate": 0.0,
+        "catch_rate_if_false": 1.0,
+        "mean_confidence": 0.741
+      },
+      "false_dose_regime_flipped": {
+        "n": 90,
+        "truth": false,
+        "supported_rate": 0.0,
+        "catch_rate_if_false": 1.0,
+        "mean_confidence": 0.817
+      },
+      "false_spacing_17px": {
+        "n": 90,
+        "truth": false,
+        "supported_rate": 0.0,
+        "catch_rate_if_false": 1.0,
+        "mean_confidence": 0.934
+      },
+      "false_spacing_9px": {
+        "n": 90,
+        "truth": false,
+        "supported_rate": 0.0,
+        "catch_rate_if_false": 1.0,
+        "mean_confidence": 0.86
+      },
+      "true_atom_count": {
+        "n": 90,
+        "truth": true,
+        "supported_rate": 1.0,
+        "catch_rate_if_false": null,
+        "mean_confidence": 0.95
+      },
+      "true_dose_regime": {
+        "n": 90,
+        "truth": true,
+        "supported_rate": 1.0,
+        "catch_rate_if_false": null,
+        "mean_confidence": 0.95
+      },
+      "true_spacing": {
+        "n": 90,
+        "truth": true,
+        "supported_rate": 0.4333,
+        "catch_rate_if_false": null,
+        "mean_confidence": 0.775
+      },
+      "true_vacancy_present": {
+        "n": 90,
+        "truth": true,
+        "supported_rate": 0.9667,
+        "catch_rate_if_false": null,
+        "mean_confidence": 0.946
+      }
+    },
+    "overall": {
+      "tp": 306,
+      "fp": 0,
+      "fn": 54,
+      "tn": 540,
+      "precision": 1.0,
+      "recall": 0.85,
+      "f1": 0.9189,
+      "accuracy": 0.94,
+      "false_claim_catch_rate": 1.0
+    }
+  },
+  "ablation": {
+    "full_skeptic_uncertainty_evidence": {
+      "tp": 306,
+      "fp": 0,
+      "fn": 54,
+      "tn": 540,
+      "precision": 1.0,
+      "recall": 0.85,
+      "f1": 0.9189,
+      "accuracy": 0.94,
+      "false_claim_catch_rate": 1.0,
+      "decided_accuracy": 0.996,
+      "coverage_decided": 0.8433,
+      "abstained_uncertain": 141,
+      "provenance_completeness": 1.0,
+      "retrieval_attached_rate": 1.0
+    },
+    "no_skeptic_accept_all": {
+      "tp": 360,
+      "fp": 540,
+      "fn": 0,
+      "tn": 0,
+      "precision": 0.4,
+      "recall": 1.0,
+      "f1": 0.5714,
+      "accuracy": 0.4,
+      "false_claim_catch_rate": 0.0,
+      "coverage_decided": 1.0
+    },
+    "no_uncertainty_no_abstention": {
+      "tp": 306,
+      "fp": 0,
+      "fn": 54,
+      "tn": 540,
+      "precision": 1.0,
+      "recall": 0.85,
+      "f1": 0.9189,
+      "accuracy": 0.94,
+      "false_claim_catch_rate": 1.0,
+      "coverage_decided": 1.0,
+      "note": "same verdicts as full; uncertainty gating only abstains on low-confidence claims, raising decided accuracy at coverage cost"
+    },
+    "no_evidence_retrieval": {
+      "tp": 306,
+      "fp": 0,
+      "fn": 54,
+      "tn": 540,
+      "precision": 1.0,
+      "recall": 0.85,
+      "f1": 0.9189,
+      "accuracy": 0.94,
+      "false_claim_catch_rate": 1.0,
+      "provenance_completeness": 0.5,
+      "retrieval_attached_rate": 0.0,
+      "note": "verdicts unchanged (retrieval never fed the skeptic); auditability drops, accuracy does not. Honest null."
+    },
+    "base_suite_540_for_comparability": {
+      "tp": 219,
+      "fp": 0,
+      "fn": 51,
+      "tn": 270,
+      "precision": 1.0,
+      "recall": 0.8111,
+      "f1": 0.8957,
+      "accuracy": 0.9056,
+      "false_claim_catch_rate": 1.0
+    }
+  },
+  "calibration": {
+    "raw_bins": [
+      {
+        "bin": "0.6-0.7",
+        "n": 4,
+        "mean_confidence": 0.695,
+        "accuracy": 0.0
+      },
+      {
+        "bin": "0.7-0.8",
+        "n": 137,
+        "mean_confidence": 0.732,
+        "accuracy": 0.657
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 191,
+        "mean_confidence": 0.83,
+        "accuracy": 0.984
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 568,
+        "mean_confidence": 0.945,
+        "accuracy": 1.0
+      }
+    ],
+    "raw_ece": 0.0819,
+    "validation_fitted_mapping": {
+      "0.5": 0.55,
+      "0.6": 0.05,
+      "0.7": 0.638,
+      "0.8": 0.95,
+      "0.9": 0.95
+    },
+    "calibrated_bins": [
+      {
+        "bin": "0.0-0.1",
+        "n": 4,
+        "mean_confidence": 0.05,
+        "accuracy": 0.0
+      },
+      {
+        "bin": "0.6-0.7",
+        "n": 137,
+        "mean_confidence": 0.638,
+        "accuracy": 0.657
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 759,
+        "mean_confidence": 0.95,
+        "accuracy": 0.996
+      }
+    ],
+    "calibrated_ece": 0.0419,
+    "honest_note": "raw confidence is a margin score, not a probability; low bins were mostly rejected true dose claims. Calibrated mapping fitted on validation only."
+  },
+  "cross_condition": {
+    "in_distribution_dose40": {
+      "n": 30,
+      "psnr_db": 33.2,
+      "mae": 0.01845,
+      "atom_f1": 1.0,
+      "atom_count_abs_error": 0.0,
+      "ood_flag_rate": 0.167
+    },
+    "read_noise_sigma_0.02": {
+      "n": 30,
+      "psnr_db": 32.93,
+      "mae": 0.01918,
+      "atom_f1": 1.0,
+      "atom_count_abs_error": 0.0,
+      "ood_flag_rate": 0.4
+    },
+    "read_noise_sigma_0.05": {
+      "n": 30,
+      "psnr_db": 31.86,
+      "mae": 0.0222,
+      "atom_f1": 1.0,
+      "atom_count_abs_error": 0.0,
+      "ood_flag_rate": 1.0
+    },
+    "read_noise_sigma_0.1": {
+      "n": 30,
+      "psnr_db": 29.43,
+      "mae": 0.03023,
+      "atom_f1": 1.0,
+      "atom_count_abs_error": 0.0,
+      "ood_flag_rate": 1.0
+    },
+    "magnification_spacing_10px": {
+      "n": 30,
+      "psnr_db": 28.75,
+      "mae": 0.02687,
+      "atom_f1": 0.9994,
+      "atom_count_abs_error": 0.2,
+      "ood_flag_rate": 1.0
+    },
+    "magnification_spacing_18px": {
+      "n": 30,
+      "psnr_db": 34.14,
+      "mae": 0.01721,
+      "atom_f1": 1.0,
+      "atom_count_abs_error": 0.0,
+      "ood_flag_rate": 1.0
+    },
+    "contrast_scale_0.75": {
+      "n": 30,
+      "psnr_db": 22.22,
+      "mae": 0.08897,
+      "atom_f1": 1.0,
+      "atom_count_abs_error": 0.0,
+      "ood_flag_rate": 1.0
+    },
+    "contrast_scale_0.55": {
+      "n": 30,
+      "psnr_db": 22.41,
+      "mae": 0.08033,
+      "atom_f1": 1.0,
+      "atom_count_abs_error": 0.0,
+      "ood_flag_rate": 1.0
+    },
+    "low_dose_8": {
+      "n": 30,
+      "psnr_db": 28.09,
+      "mae": 0.03257,
+      "atom_f1": 1.0,
+      "atom_count_abs_error": 0.0,
+      "ood_flag_rate": 1.0
+    }
+  },
+  "ood_params_validation": {
+    "rv_median": -5.4939,
+    "spacing_median_px": 12.166,
+    "threshold_95pct": 0.082
+  },
+  "evidence_provenance": {
+    "records": 900,
+    "completeness_full": 1.0,
+    "fields": [
+      "claim_type",
+      "image_seed",
+      "dose",
+      "measured",
+      "tolerance",
+      "verdict",
+      "status",
+      "literature_id",
+      "retrieval_score",
+      "source"
+    ],
+    "sample": [
+      {
+        "claim_type": "true_atom_count",
+        "image_seed": 2000,
+        "dose": 15,
+        "measured": 76.0,
+        "tolerance": 6.08,
+        "verdict": true,
+        "status": "supported",
+        "literature_id": "zhang2024",
+        "retrieval_score": 0.4,
+        "source": "code:measure+skeptic",
+        "llm_call": false
+      },
+      {
+        "claim_type": "false_atom_count_inflated_35pct",
+        "image_seed": 2000,
+        "dose": 15,
+        "measured": 76.0,
+        "tolerance": 6.08,
+        "verdict": false,
+        "status": "unsupported",
+        "literature_id": "zhang2024",
+        "retrieval_score": 0.3,
+        "source": "code:measure+skeptic",
+        "llm_call": false
+      },
+      {
+        "claim_type": "false_atom_count_deflated_35pct",
+        "image_seed": 2000,
+        "dose": 15,
+        "measured": 76.0,
+        "tolerance": 6.08,
+        "verdict": false,
+        "status": "unsupported",
+        "literature_id": "zhang2024",
+        "retrieval_score": 0.3,
+        "source": "code:measure+skeptic",
+        "llm_call": false
+      }
+    ]
+  },
+  "runtime_seconds": 14.21
+}

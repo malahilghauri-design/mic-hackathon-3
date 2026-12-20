@@ -1,0 +1,4 @@
+# Miro challenge titles needed from Malahil
+Official site links Miro Board at https://miro.com/app/board/uXjVH5mMH78=/ and submission page https://kaliningroup.github.io/mic_hackathon_3/submissions/
+Text fetch of the Miro board returned no readable content, so exact challenge titles could not be read here. No titles invented.
+Copy-paste instructions for her: open the Miro board link, find challenge cards about denoising, image reconstruction, image analysis, AI agents or autonomous experiments, select each card title text, copy it exactly, and send the titles here in chat. Also copy any card text that says dataset, deliverable or prize. Then the exact title can be matched to this project before submitting the form. In the submission form she must select that exact Miro challenge, otherwise prize eligibility is not guaranteed.

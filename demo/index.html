@@ -1,0 +1,2804 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MICRO-SHERLOCK — Evidence-First Microscopy Reliability</title>
+<style>
+:root{--bg:#000000;--panel:#07070D;--panel2:#101B2B;--line:#24314A;--cyan:#16B8C5;--teal:#19E3D2;--violet:#9273E6;--purple:#7C3AED;--magenta:#D628A0;--text:#E8EEF7;--mut:#8FA3BC;--amber:#F5A623;--red:#E5484D;--green:#3FB97F;--orange:#FF7A1A}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:13px}
+button,input,select{font:inherit}button{cursor:pointer}code{color:var(--cyan)}
+.topbar{height:46px;display:flex;align-items:center;gap:16px;padding:0 14px;background:#000000;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:2px;font-size:16px}.logo{color:#fff}.logo span{color:var(--teal)}
+.crumb{color:var(--mut)}.sp{flex:1}.pill{border:1px solid var(--line);border-radius:99px;padding:4px 11px;color:var(--mut)}.pill b{color:var(--amber)}
+.btn{background:#1A2433;color:var(--text);border:1px solid var(--line);border-radius:5px;padding:6px 12px}.btn:hover{border-color:var(--cyan)}
+.btn.primary{background:var(--cyan);color:#06222A;font-weight:700}.btn.orange{background:var(--orange);color:#fff;font-weight:700;border-color:var(--orange)}
+.shell{display:grid;grid-template-columns:262px minmax(520px,1fr) 302px;min-height:calc(100vh - 46px);background:#000}
+aside{background:var(--panel);padding:12px;overflow-y:auto;max-height:calc(100vh - 46px)}
+aside.left{border-right:1px solid var(--line)}aside.right{border-left:1px solid var(--line)}
+h3.lab{margin:14px 0 8px;font-size:12px;color:var(--teal);font-weight:700}h3.lab:first-child{margin-top:0}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery figure{margin:0;cursor:pointer;position:relative}.gallery img{width:100%;aspect-ratio:1.25;object-fit:cover;border:2px solid transparent;display:block}
+.gallery figure.on img{border-color:var(--cyan)}.gallery figcaption{color:var(--mut);font-size:11px;text-align:center;margin-top:3px}
+.gallery .x{position:absolute;top:2px;left:2px;background:var(--red);color:#fff;border-radius:3px;padding:0 5px;font-size:11px}
+.center-note{text-align:center;color:var(--mut);margin:8px 0}.wide{width:100%}
+.field{margin:8px 0;color:var(--mut)}.field b{color:var(--text)}
+input[type=text],input[type=number],select{background:#05080D;color:var(--text);border:1px solid var(--line);border-radius:4px;padding:5px 7px;width:110px}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+.row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.row .btn{flex:1}
+.navbtn{display:flex;justify-content:space-between;width:100%;background:none;border:0;color:var(--mut);padding:7px 8px;border-radius:5px;text-align:left}
+.navbtn.on{background:var(--panel2);color:var(--text);box-shadow:inset 3px 0 0 var(--cyan)}
+.info{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;color:var(--mut);font-size:12px;line-height:1.55}
+main{display:flex;flex-direction:column;background:#000;min-width:0}
+.canvaswrap{position:relative;background:#000;padding:10px 12px 4px}
+.frame{position:relative;width:100%;height:min(58vh,620px);background:#000;overflow:hidden;border:1px solid #111}
+.frame img.base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;filter:saturate(1.35) contrast(1.08) brightness(1.02)}
+#overlay{position:absolute;inset:0;width:100%;height:100%}
+.inset{position:absolute;top:8px;left:8px;width:118px;height:82px;border:2px solid var(--red);object-fit:cover;z-index:4;background:#000}
+.tag{position:absolute;top:8px;right:10px;z-index:4;background:rgba(0,0,0,.75);padding:4px 9px;border-radius:5px;color:var(--cyan)}
+.scalebar{position:absolute;left:16px;bottom:14px;z-index:4;color:#fff;font-size:12px;text-shadow:0 1px 3px #000}
+.scalebar i{display:block;width:92px;height:3px;background:#fff;margin-bottom:4px}
+.statusline{color:var(--green);text-align:center;padding:5px;font-size:12px}
+.results{border-top:1px solid var(--line);background:var(--panel);padding:10px 12px}
+.results-head{display:flex;align-items:center;gap:8px}.results-head h3{color:var(--teal);margin:0;font-size:13px}
+.tablewrap{max-height:230px;overflow:auto;margin-top:8px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 9px;border-bottom:1px solid #162233;text-align:right;white-space:nowrap}
+th{color:var(--teal);font-size:11px;position:sticky;top:0;background:#101B2B;text-align:right}td:first-child,th:first-child{text-align:left}
+tbody tr{cursor:pointer}tbody tr:hover{background:#14213A}tbody tr.sel{background:#2A1650;outline:1px solid var(--teal)}
+.swatches{display:flex;gap:5px;margin:6px 0}.sw{width:22px;height:18px;border:2px solid transparent;border-radius:3px;padding:0}.sw.on{border-color:#fff}
+.check{display:flex;gap:8px;align-items:center;color:var(--mut);margin:7px 0}
+.radio{display:block;color:var(--mut);margin:7px 0}.radio b{color:var(--cyan)}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #162233;color:var(--mut)}.kv b{color:var(--text)}
+.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.cy{color:var(--cyan)}
+section{display:none;padding:30px 28px;max-width:1180px;margin:auto}section.on{display:block}
+section h2{font-size:24px;margin:0 0 6px}.lede{color:var(--mut);max-width:800px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.card{background:#0B0B16;border:1px solid #3B2A63;border-radius:10px;padding:18px}.big{font-size:32px;font-weight:800;color:var(--teal)}
+.claim{cursor:pointer;border:1px solid var(--line);border-left:4px solid var(--mut);margin:10px 0;padding:13px 15px;background:var(--panel2);border-radius:8px}
+.claim.supported{border-left-color:var(--green)}.claim.uncertain{border-left-color:var(--amber)}.claim.unsupported{border-left-color:var(--red)}
+.badge{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.supported .badge{color:var(--green)}.uncertain .badge{color:var(--amber)}.unsupported .badge{color:var(--red)}
+.verdicts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.verdict{border-radius:8px;padding:12px;text-align:center;font-weight:700;border:1px solid var(--line)}
+.verdict.s{color:var(--green);border-color:var(--green)}.verdict.c{background:var(--red);color:#fff}.verdict.i{color:var(--amber);border-color:var(--amber)}
+footer{padding:20px 28px;border-top:1px solid var(--line);color:var(--mut)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#122034;border:1px solid var(--cyan);padding:10px 16px;border-radius:8px;display:none;z-index:9}
+@media(max-width:1050px){.shell{grid-template-columns:1fr}aside{max-height:none}.frame{height:52vh}}
+@media print{.topbar,.shell,footer{display:none}section{display:block;color:#111;background:#fff}}
+</style></head><body>
+<div class="topbar"><div class="logo">MICRO<span>-SHERLOCK</span></div>
+<div class="crumb">Evidence-First Microscopy Intelligence &amp; Reliability System</div><div class="sp"></div>
+<div class="pill"><b>Simulated</b> STEM-like data, labelled</div>
+<button class="btn" onclick="go(4)">Report</button><button class="btn primary" id="exportTop">Export report</button></div>
+
+<div class="shell">
+<aside class="left">
+<h3 class="lab">Image Gallery</h3>
+<div class="gallery" id="gallery"></div>
+<div class="center-note" id="imgCount">Image 1 of 3 · dose 15</div>
+<button class="btn wide" id="clearGallery">Clear Image Gallery</button>
+
+<h3 class="lab">Image Scale</h3>
+<div class="field">Input Unit: <b>Pixel (simulated)</b><br><small>No real µm scale supplied; px units only, never invented.</small></div>
+<div class="field"><b>Method 1: Draw Scale Line</b><br>Real-world length (px): <input type="number" id="scaleLen" value="14"></div>
+<button class="btn wide" id="drawScale">Draw Scale Line</button>
+<div class="field"><b>Method 2: Enter Scale Directly</b><br>Scale (px/pixel): <input type="text" id="scaleDirect" value="1.000000"> <button class="btn" id="setScale">Set</button></div>
+<div class="field">Scale: <b id="scaleOut">1.0000 px/pixel</b></div>
+<div class="row"><button class="btn" id="saveScale">Save</button><button class="btn" id="loadScale">Load</button><button class="btn" id="resetScale">Reset</button></div>
+<div class="row" style="margin-top:8px"><button class="btn" id="segmentPatches">Segment in Patches</button></div>
+<div class="row" style="margin-top:8px"><button class="btn" id="toggleGrains">Hide Grain Visualization</button></div>
+<div class="info"><b>Last Segmentation Info</b><br>Model: agent denoise + threshold &gt;0.35<br>
+Params: dose-estimating sigma, sharpen 0.3<br>Segments: <span id="segCount">76</span> · foreground 13.1%<br>
+Patches: 1×1, overlap 0% · seed 2000</div>
+
+<h3 class="lab">Workspace</h3><div id="nav"></div>
+<div class="info">Frozen test: 90 images, seeds 2000–2089<br>Claim suite: 900 (360 true, 540 false)<br>Reproduce: <code>src/benchmark.py</code></div>
+</aside>
+
+<main>
+<div class="canvaswrap">
+<div class="frame" id="frame">
+<img class="base" id="baseImg" src="assets/agent_15_color.png" alt="Agent denoised simulated microscopy image">
+<svg id="overlay" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-label="Contour overlays with object IDs"></svg>
+<img class="inset" id="insetImg" src="assets/noisy_15_color.png" alt="Noisy input inset">
+<span class="tag" id="canvasTag">Agent output · dose 15 · contours + IDs</span>
+<div class="scalebar"><i></i><span id="scaleBarLabel">14 px lattice</span></div>
+</div>
+<div class="statusline" id="statusLine">76 objects measured from code. Click a table row to highlight its contour.</div>
+</div>
+
+<div class="results">
+<div class="results-head"><h3>Analysis Results</h3><div class="sp"></div>
+<button class="btn" id="deleteSel">Delete Selected</button><button class="btn" id="cropBtn">Crop</button>
+<button class="btn" id="resetBtn">Reset</button><button class="btn orange" id="quickSave">Quick Save*</button></div>
+<div class="tablewrap"><table id="objTable"><thead><tr>
+<th>Object ID</th><th>Area (px²)</th><th>Length (px)</th><th>Width (px)</th><th>Perimeter (px)</th><th>Elongation</th><th>ECD (px)</th>
+</tr></thead><tbody></tbody></table></div>
+<div class="info">Measured on simulated sample seed 2000, segmentation mask denoised &gt;0.35. Area/length/width/perimeter in px because no real scale was supplied. Full benchmark n=90: Dice 0.946, IoU 0.898, detection F1 1.000 ceiling.</div>
+</div>
+</main>
+
+<aside class="right">
+<h3 class="lab">Contour Visualization</h3>
+<div class="field">Thickness: <input type="range" id="thickness" min="1" max="6" step="0.5" value="2"></div>
+<div class="field">Color:<div class="swatches" id="contourColors"></div></div>
+<div class="field">Opacity: <input type="range" id="opacity" min="20" max="100" value="95"></div>
+<div class="field">Style: <select id="contourStyle"><option>Solid</option><option>Dashed</option><option>Dotted</option></select></div>
+<label class="check"><input type="checkbox" id="showIds" checked> Show Grain IDs</label>
+
+<h3 class="lab">Grain ID Customization</h3>
+<div class="field">ID Color:<div class="swatches" id="idColors"></div></div>
+<div class="field">Font Size: <input type="range" id="idFont" min="8" max="20" value="11"></div>
+<div class="field">Font Style: <select><option>Normal</option><option>Bold</option></select></div>
+<label class="check"><input type="checkbox" id="idBg" checked> Show Background</label>
+<button class="btn wide" id="applyContour">Apply Contour Changes</button>
+<button class="btn wide" id="resetContour" style="margin-top:7px">Reset to Defaults</button>
+
+<h3 class="lab">Output Units</h3>
+<div class="field">Display results in: <select id="units"><option>Pixel</option><option>Pixel (simulated)</option></select></div>
+<h3 class="lab">Grain Size Measurement Type</h3>
+<label class="radio"><input type="radio" name="meas" value="ecd" checked> <b>Equivalent Circular Diameter (ECD)</b></label>
+<label class="radio"><input type="radio" name="meas" value="feret"> Length (Longest Feret Diameter)</label>
+<button class="btn wide" id="statReport">Generate Statistical Reports</button>
+<button class="btn wide" id="recalc" style="margin-top:7px">Recalculate Parameters</button>
+<button class="btn wide" id="saveResults" style="margin-top:7px">Save Results</button>
+<button class="btn wide" id="exportCoco" style="margin-top:7px">Export COCO</button>
+<button class="btn wide" id="genPlots" style="margin-top:7px">Generate Plots</button>
+
+<h3 class="lab">Reliability</h3>
+<div class="kv"><span>Agent PSNR</span><b class="cy">33.07 dB</b></div>
+<div class="kv"><span>Gaussian baseline</span><b>31.38 dB</b></div>
+<div class="kv"><span>Skeptic F1</span><b class="ok">0.919</b></div>
+<div class="kv"><span>False claims caught</span><b class="ok">540 / 540</b></div>
+<div class="kv"><span>Uncertain abstentions</span><b class="warn">141 / 900</b></div>
+<div class="kv"><span>OOD false flags</span><b class="warn">16.7% in-dist.</b></div>
+<button class="btn wide" onclick="go(3)" style="margin-top:10px">Open Claim Inspector</button>
+</aside>
+</div>
+
+<section><h2>01 Research Command Center</h2><p class="lede">What is visible, what can be measured, how reliable is it, and what cannot be concluded. Measurements come from code; no LLM invents numbers. Simulated STEM-like data, labelled everywhere.</p>
+<div class="grid"><div class="card"><div class="big">90</div>test images, frozen seeds 2000–2089</div>
+<div class="card"><div class="big">900</div>claims (360 true, 540 false)</div>
+<div class="card"><div class="big">0.919</div>skeptic F1 vs 0.571 accept-all</div>
+<div class="card"><div class="big">33.07 dB</div>agent PSNR vs 31.38 Gaussian, verified</div>
+<div class="card"><div class="big">0.946</div>Dice, IoU 0.898, n=90 simulated</div>
+<div class="card"><div class="big">540/540</div>false claims caught</div></div>
+<p class="lede">Honest misses: true spacing supported only 39/90 (measured ≈12.2 px vs claimed 14 px), spacing bias stated openly.</p></section>
+
+<section><h2>02 Microscopy Workbench</h2><p class="lede">Gallery, scale, contour canvas and Analysis Results table above are the workbench. Upload path in code: <code>src/micro_sherlock.py analyse(array)</code>. Replay of saved measured examples, not a live model.</p>
+<div class="grid"><div class="card"><h3>Measure</h3><p class="lede">Atom count, spacing, area, length, width, perimeter and elongation from segmentation code.</p></div>
+<div class="card"><h3>Claim</h3><p class="lede">Each interpretation is a testable claim with tolerance.</p></div>
+<div class="card"><h3>Challenge</h3><p class="lede">Skeptic falsifies against measurement before reporting.</p></div></div></section>
+
+<section><h2>03 Reliability Laboratory</h2><p class="lede">Confidence, uncertainty and calibration are different things, shown separately. Raw ECE 0.082, validation-calibrated 0.042. Contrast shift 22.41 dB flagged 100%, genuine failure. In-distribution OOD false flags 16.7%.</p>
+<table><tr><th>Condition n=30</th><th>PSNR</th><th>OOD flag</th></tr>
+<tr><td>In-distribution</td><td>33.20</td><td>0.167</td></tr><tr><td>Read noise σ0.10</td><td>29.43</td><td>1.000</td></tr>
+<tr><td>Magnification 10 px</td><td>28.75</td><td>1.000</td></tr><tr><td>Contrast 0.55</td><td class="bad">22.41</td><td>1.000</td></tr></table></section>
+
+<section><h2>04 Evidence Explorer — Scientific Claim Inspector</h2><p class="lede">Click a claim to open measurement, source and alternative.</p>
+<div class="verdicts"><div class="verdict s">Supported</div><div class="verdict c">Contradictory</div><div class="verdict i">Inconclusive</div></div>
+<div id="claims"></div><div class="card" id="inspector">Select a claim above.</div>
+<p class="warn"><b>Cannot conclude:</b> chemical identity, real specimen structure, material properties, causation.</p></section>
+
+<section><h2>05 Scientific Report</h2><div class="card"><p><b>Research question:</b> Can evidence-grounded analysis improve reliability under imaging-condition variation?</p>
+<p class="lede">Method: measure → claim → skeptic → abstention → shift audit → provenance report. Sample: results/sample_report.json. Benchmark: results/benchmark.json.</p>
+<button class="btn primary" id="exportBtn">Export experiment report (.md)</button> <button class="btn" onclick="window.print()">Print / save PDF</button></div></section>
+
+<section><h2>06 Experiment Lab — ablation, same frozen 900 claims</h2>
+<table><tr><th>Configuration</th><th>Accuracy</th><th>F1</th><th>False catch</th><th>Coverage</th></tr>
+<tr><td>Full</td><td>0.940</td><td>0.919</td><td>540/540</td><td>0.843, decided 0.996</td></tr>
+<tr><td>No skeptic</td><td>0.400</td><td>0.571</td><td>0/540</td><td>1.000</td></tr>
+<tr><td>No uncertainty</td><td>0.940</td><td>0.919</td><td>540/540</td><td>1.000</td></tr>
+<tr><td>No evidence retrieval</td><td>0.940</td><td>0.919</td><td>540/540</td><td>provenance 0.5, honest null</td></tr></table>
+<p class="lede">Gaps A–D: scientific problem defined, Dice/IoU/MAE/detection metrics, claim benchmark documented, cross-condition robustness tested. Simulated only, no independent real dataset yet.</p></section>
+
+<footer>MICRO-SHERLOCK · simulated data only · measurements from code, no LLM call · benchmark <code>python3 src/benchmark.py</code> · limits in docs/CLAIMS-LEDGER.md</footer>
+<div id="toast"></div>
+<script>
+const DATA={
+ "15": {
+  "est_dose": 18.4,
+  "count": 76,
+  "objects": [
+   {
+    "id": 1,
+    "x": 49.43,
+    "y": 4.42,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 2,
+    "x": 81.21,
+    "y": 4.61,
+    "area": 38,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 18.0,
+    "elongation": 0.0,
+    "ecd": 6.956
+   },
+   {
+    "id": 3,
+    "x": 6.33,
+    "y": 5.22,
+    "area": 31,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.283
+   },
+   {
+    "id": 4,
+    "x": 17.86,
+    "y": 4.95,
+    "area": 21,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.171
+   },
+   {
+    "id": 5,
+    "x": 72.33,
+    "y": 4.9,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 6,
+    "x": 39.44,
+    "y": 6.06,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 7,
+    "x": 92.41,
+    "y": 5.55,
+    "area": 28,
+    "length": 7.0,
+    "width": 5.0,
+    "perimeter": 15.0,
+    "elongation": 0.286,
+    "ecd": 5.971
+   },
+   {
+    "id": 8,
+    "x": 27.95,
+    "y": 6.64,
+    "area": 18,
+    "length": 5.0,
+    "width": 4.0,
+    "perimeter": 12.0,
+    "elongation": 0.2,
+    "ecd": 4.787
+   },
+   {
+    "id": 9,
+    "x": 59.6,
+    "y": 8.27,
+    "area": 24,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.528
+   },
+   {
+    "id": 10,
+    "x": 16.19,
+    "y": 15.53,
+    "area": 25,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.642
+   },
+   {
+    "id": 11,
+    "x": 38.99,
+    "y": 15.2,
+    "area": 33,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.482
+   },
+   {
+    "id": 12,
+    "x": 59.33,
+    "y": 15.36,
+    "area": 36,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 6.77
+   },
+   {
+    "id": 13,
+    "x": 93.0,
+    "y": 15.44,
+    "area": 26,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 5.754
+   },
+   {
+    "id": 14,
+    "x": 25.33,
+    "y": 15.7,
+    "area": 21,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.167,
+    "ecd": 5.171
+   },
+   {
+    "id": 15,
+    "x": 50.03,
+    "y": 16.98,
+    "area": 23,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.167,
+    "ecd": 5.412
+   },
+   {
+    "id": 16,
+    "x": 82.44,
+    "y": 16.88,
+    "area": 23,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.412
+   },
+   {
+    "id": 17,
+    "x": 5.73,
+    "y": 18.11,
+    "area": 27,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.143,
+    "ecd": 5.863
+   },
+   {
+    "id": 18,
+    "x": 71.16,
+    "y": 19.57,
+    "area": 38,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 6.956
+   },
+   {
+    "id": 19,
+    "x": 62.21,
+    "y": 25.78,
+    "area": 35,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.676
+   },
+   {
+    "id": 20,
+    "x": 28.39,
+    "y": 26.56,
+    "area": 32,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.383
+   },
+   {
+    "id": 21,
+    "x": 15.89,
+    "y": 26.46,
+    "area": 24,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.167,
+    "ecd": 5.528
+   },
+   {
+    "id": 22,
+    "x": 40.32,
+    "y": 26.94,
+    "area": 33,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.482
+   },
+   {
+    "id": 23,
+    "x": 92.97,
+    "y": 27.51,
+    "area": 29,
+    "length": 7.0,
+    "width": 5.0,
+    "perimeter": 16.0,
+    "elongation": 0.286,
+    "ecd": 6.077
+   },
+   {
+    "id": 24,
+    "x": 5.41,
+    "y": 27.64,
+    "area": 26,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.754
+   },
+   {
+    "id": 25,
+    "x": 49.01,
+    "y": 27.29,
+    "area": 15,
+    "length": 5.0,
+    "width": 4.0,
+    "perimeter": 10.0,
+    "elongation": 0.2,
+    "ecd": 4.37
+   },
+   {
+    "id": 26,
+    "x": 71.6,
+    "y": 28.07,
+    "area": 31,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.143,
+    "ecd": 6.283
+   },
+   {
+    "id": 27,
+    "x": 48.55,
+    "y": 36.27,
+    "area": 28,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.143,
+    "ecd": 5.971
+   },
+   {
+    "id": 28,
+    "x": 16.92,
+    "y": 37.98,
+    "area": 23,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.167,
+    "ecd": 5.412
+   },
+   {
+    "id": 29,
+    "x": 26.69,
+    "y": 38.24,
+    "area": 38,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 18.0,
+    "elongation": 0.0,
+    "ecd": 6.956
+   },
+   {
+    "id": 30,
+    "x": 70.04,
+    "y": 37.6,
+    "area": 31,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 6.283
+   },
+   {
+    "id": 31,
+    "x": 60.44,
+    "y": 38.65,
+    "area": 30,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.18
+   },
+   {
+    "id": 32,
+    "x": 82.62,
+    "y": 38.81,
+    "area": 25,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.642
+   },
+   {
+    "id": 33,
+    "x": 91.22,
+    "y": 38.76,
+    "area": 21,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.167,
+    "ecd": 5.171
+   },
+   {
+    "id": 34,
+    "x": 27.45,
+    "y": 48.01,
+    "area": 22,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.167,
+    "ecd": 5.293
+   },
+   {
+    "id": 35,
+    "x": 50.08,
+    "y": 48.72,
+    "area": 28,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.143,
+    "ecd": 5.971
+   },
+   {
+    "id": 36,
+    "x": 60.55,
+    "y": 48.36,
+    "area": 40,
+    "length": 8.0,
+    "width": 7.0,
+    "perimeter": 18.0,
+    "elongation": 0.125,
+    "ecd": 7.136
+   },
+   {
+    "id": 37,
+    "x": 91.03,
+    "y": 48.56,
+    "area": 39,
+    "length": 8.0,
+    "width": 7.0,
+    "perimeter": 17.0,
+    "elongation": 0.125,
+    "ecd": 7.047
+   },
+   {
+    "id": 38,
+    "x": 4.13,
+    "y": 48.44,
+    "area": 24,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 14.0,
+    "elongation": 0.167,
+    "ecd": 5.528
+   },
+   {
+    "id": 39,
+    "x": 16.37,
+    "y": 48.52,
+    "area": 20,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.046
+   },
+   {
+    "id": 40,
+    "x": 38.64,
+    "y": 49.05,
+    "area": 33,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.482
+   },
+   {
+    "id": 41,
+    "x": 70.59,
+    "y": 49.08,
+    "area": 28,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 5.971
+   },
+   {
+    "id": 42,
+    "x": 83.24,
+    "y": 49.55,
+    "area": 31,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.283
+   },
+   {
+    "id": 43,
+    "x": 48.46,
+    "y": 59.47,
+    "area": 41,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 19.0,
+    "elongation": 0.0,
+    "ecd": 7.225
+   },
+   {
+    "id": 44,
+    "x": 91.83,
+    "y": 59.22,
+    "area": 35,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.676
+   },
+   {
+    "id": 45,
+    "x": 26.52,
+    "y": 59.55,
+    "area": 18,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 11.0,
+    "elongation": 0.0,
+    "ecd": 4.787
+   },
+   {
+    "id": 46,
+    "x": 36.54,
+    "y": 59.92,
+    "area": 30,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.18
+   },
+   {
+    "id": 47,
+    "x": 15.55,
+    "y": 60.23,
+    "area": 22,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.293
+   },
+   {
+    "id": 48,
+    "x": 60.09,
+    "y": 60.98,
+    "area": 38,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 6.956
+   },
+   {
+    "id": 49,
+    "x": 71.19,
+    "y": 60.72,
+    "area": 25,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.642
+   },
+   {
+    "id": 50,
+    "x": 7.03,
+    "y": 60.94,
+    "area": 21,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.171
+   },
+   {
+    "id": 51,
+    "x": 81.3,
+    "y": 61.2,
+    "area": 33,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.482
+   },
+   {
+    "id": 52,
+    "x": 48.97,
+    "y": 69.88,
+    "area": 25,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.642
+   },
+   {
+    "id": 53,
+    "x": 70.19,
+    "y": 69.65,
+    "area": 19,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 11.0,
+    "elongation": 0.0,
+    "ecd": 4.918
+   },
+   {
+    "id": 54,
+    "x": 82.73,
+    "y": 69.91,
+    "area": 27,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.863
+   },
+   {
+    "id": 55,
+    "x": 39.3,
+    "y": 70.91,
+    "area": 26,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.754
+   },
+   {
+    "id": 56,
+    "x": 62.11,
+    "y": 70.2,
+    "area": 28,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 16.0,
+    "elongation": 0.167,
+    "ecd": 5.971
+   },
+   {
+    "id": 57,
+    "x": 6.3,
+    "y": 71.54,
+    "area": 33,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.482
+   },
+   {
+    "id": 58,
+    "x": 91.54,
+    "y": 71.09,
+    "area": 30,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.143,
+    "ecd": 6.18
+   },
+   {
+    "id": 59,
+    "x": 25.27,
+    "y": 72.39,
+    "area": 26,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.754
+   },
+   {
+    "id": 60,
+    "x": 49.58,
+    "y": 81.08,
+    "area": 37,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 18.0,
+    "elongation": 0.143,
+    "ecd": 6.864
+   },
+   {
+    "id": 61,
+    "x": 59.65,
+    "y": 81.07,
+    "area": 26,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 5.754
+   },
+   {
+    "id": 62,
+    "x": 6.08,
+    "y": 81.54,
+    "area": 32,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 6.383
+   },
+   {
+    "id": 63,
+    "x": 26.03,
+    "y": 82.43,
+    "area": 31,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.283
+   },
+   {
+    "id": 64,
+    "x": 38.24,
+    "y": 81.42,
+    "area": 18,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 11.0,
+    "elongation": 0.0,
+    "ecd": 4.787
+   },
+   {
+    "id": 65,
+    "x": 82.63,
+    "y": 81.54,
+    "area": 35,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.676
+   },
+   {
+    "id": 66,
+    "x": 70.96,
+    "y": 82.22,
+    "area": 34,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.58
+   },
+   {
+    "id": 67,
+    "x": 15.32,
+    "y": 83.1,
+    "area": 33,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.482
+   },
+   {
+    "id": 68,
+    "x": 92.12,
+    "y": 82.74,
+    "area": 22,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.293
+   },
+   {
+    "id": 69,
+    "x": 93.77,
+    "y": 92.5,
+    "area": 37,
+    "length": 8.0,
+    "width": 7.0,
+    "perimeter": 16.0,
+    "elongation": 0.125,
+    "ecd": 6.864
+   },
+   {
+    "id": 70,
+    "x": 5.59,
+    "y": 92.48,
+    "area": 32,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.143,
+    "ecd": 6.383
+   },
+   {
+    "id": 71,
+    "x": 28.19,
+    "y": 93.14,
+    "area": 23,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.167,
+    "ecd": 5.412
+   },
+   {
+    "id": 72,
+    "x": 37.62,
+    "y": 93.28,
+    "area": 20,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.167,
+    "ecd": 5.046
+   },
+   {
+    "id": 73,
+    "x": 16.27,
+    "y": 93.88,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 74,
+    "x": 49.42,
+    "y": 94.25,
+    "area": 31,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.143,
+    "ecd": 6.283
+   },
+   {
+    "id": 75,
+    "x": 58.82,
+    "y": 93.75,
+    "area": 24,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 14.0,
+    "elongation": 0.167,
+    "ecd": 5.528
+   },
+   {
+    "id": 76,
+    "x": 71.02,
+    "y": 94.88,
+    "area": 20,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.046
+   }
+  ]
+ },
+ "40": {
+  "est_dose": 40.8,
+  "count": 76,
+  "objects": [
+   {
+    "id": 1,
+    "x": 49.6,
+    "y": 4.61,
+    "area": 29,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.143,
+    "ecd": 6.077
+   },
+   {
+    "id": 2,
+    "x": 81.29,
+    "y": 4.59,
+    "area": 39,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 18.0,
+    "elongation": 0.0,
+    "ecd": 7.047
+   },
+   {
+    "id": 3,
+    "x": 17.8,
+    "y": 4.98,
+    "area": 19,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 4.918
+   },
+   {
+    "id": 4,
+    "x": 72.41,
+    "y": 5.04,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 5,
+    "x": 6.39,
+    "y": 5.38,
+    "area": 27,
+    "length": 7.0,
+    "width": 5.0,
+    "perimeter": 15.0,
+    "elongation": 0.286,
+    "ecd": 5.863
+   },
+   {
+    "id": 6,
+    "x": 39.47,
+    "y": 5.94,
+    "area": 23,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.412
+   },
+   {
+    "id": 7,
+    "x": 92.35,
+    "y": 5.58,
+    "area": 28,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 5.971
+   },
+   {
+    "id": 8,
+    "x": 27.95,
+    "y": 6.64,
+    "area": 18,
+    "length": 5.0,
+    "width": 4.0,
+    "perimeter": 12.0,
+    "elongation": 0.2,
+    "ecd": 4.787
+   },
+   {
+    "id": 9,
+    "x": 59.65,
+    "y": 8.29,
+    "area": 23,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.167,
+    "ecd": 5.412
+   },
+   {
+    "id": 10,
+    "x": 16.19,
+    "y": 15.3,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 11,
+    "x": 38.82,
+    "y": 15.19,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 12,
+    "x": 59.21,
+    "y": 15.17,
+    "area": 38,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 18.0,
+    "elongation": 0.0,
+    "ecd": 6.956
+   },
+   {
+    "id": 13,
+    "x": 92.7,
+    "y": 15.35,
+    "area": 26,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.754
+   },
+   {
+    "id": 14,
+    "x": 25.2,
+    "y": 15.86,
+    "area": 23,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.412
+   },
+   {
+    "id": 15,
+    "x": 82.42,
+    "y": 16.8,
+    "area": 24,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.528
+   },
+   {
+    "id": 16,
+    "x": 49.61,
+    "y": 17.01,
+    "area": 18,
+    "length": 5.0,
+    "width": 4.0,
+    "perimeter": 12.0,
+    "elongation": 0.2,
+    "ecd": 4.787
+   },
+   {
+    "id": 17,
+    "x": 5.47,
+    "y": 17.97,
+    "area": 22,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.167,
+    "ecd": 5.293
+   },
+   {
+    "id": 18,
+    "x": 71.39,
+    "y": 19.65,
+    "area": 34,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.58
+   },
+   {
+    "id": 19,
+    "x": 62.24,
+    "y": 25.62,
+    "area": 30,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.18
+   },
+   {
+    "id": 20,
+    "x": 28.31,
+    "y": 26.56,
+    "area": 33,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.482
+   },
+   {
+    "id": 21,
+    "x": 5.08,
+    "y": 27.18,
+    "area": 28,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.971
+   },
+   {
+    "id": 22,
+    "x": 15.7,
+    "y": 26.49,
+    "area": 22,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.293
+   },
+   {
+    "id": 23,
+    "x": 40.0,
+    "y": 27.29,
+    "area": 40,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 18.0,
+    "elongation": 0.0,
+    "ecd": 7.136
+   },
+   {
+    "id": 24,
+    "x": 48.9,
+    "y": 27.44,
+    "area": 17,
+    "length": 5.0,
+    "width": 4.0,
+    "perimeter": 11.0,
+    "elongation": 0.2,
+    "ecd": 4.652
+   },
+   {
+    "id": 25,
+    "x": 71.5,
+    "y": 28.43,
+    "area": 33,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.482
+   },
+   {
+    "id": 26,
+    "x": 92.89,
+    "y": 27.37,
+    "area": 28,
+    "length": 7.0,
+    "width": 5.0,
+    "perimeter": 16.0,
+    "elongation": 0.286,
+    "ecd": 5.971
+   },
+   {
+    "id": 27,
+    "x": 48.76,
+    "y": 36.14,
+    "area": 27,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.863
+   },
+   {
+    "id": 28,
+    "x": 26.72,
+    "y": 38.35,
+    "area": 35,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.676
+   },
+   {
+    "id": 29,
+    "x": 70.12,
+    "y": 37.9,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 30,
+    "x": 16.9,
+    "y": 38.12,
+    "area": 19,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 4.918
+   },
+   {
+    "id": 31,
+    "x": 60.61,
+    "y": 38.71,
+    "area": 31,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.283
+   },
+   {
+    "id": 32,
+    "x": 82.45,
+    "y": 38.56,
+    "area": 28,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 5.971
+   },
+   {
+    "id": 33,
+    "x": 91.28,
+    "y": 38.94,
+    "area": 19,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 11.0,
+    "elongation": 0.0,
+    "ecd": 4.918
+   },
+   {
+    "id": 34,
+    "x": 91.03,
+    "y": 48.23,
+    "area": 37,
+    "length": 8.0,
+    "width": 6.0,
+    "perimeter": 18.0,
+    "elongation": 0.25,
+    "ecd": 6.864
+   },
+   {
+    "id": 35,
+    "x": 27.54,
+    "y": 47.85,
+    "area": 20,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.046
+   },
+   {
+    "id": 36,
+    "x": 60.48,
+    "y": 48.44,
+    "area": 36,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 18.0,
+    "elongation": 0.143,
+    "ecd": 6.77
+   },
+   {
+    "id": 37,
+    "x": 4.0,
+    "y": 48.6,
+    "area": 24,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 14.0,
+    "elongation": 0.167,
+    "ecd": 5.528
+   },
+   {
+    "id": 38,
+    "x": 15.75,
+    "y": 48.56,
+    "area": 19,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 11.0,
+    "elongation": 0.0,
+    "ecd": 4.918
+   },
+   {
+    "id": 39,
+    "x": 38.57,
+    "y": 48.95,
+    "area": 32,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 6.383
+   },
+   {
+    "id": 40,
+    "x": 50.17,
+    "y": 48.83,
+    "area": 28,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.971
+   },
+   {
+    "id": 41,
+    "x": 70.7,
+    "y": 49.39,
+    "area": 28,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.971
+   },
+   {
+    "id": 42,
+    "x": 83.2,
+    "y": 49.61,
+    "area": 32,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.383
+   },
+   {
+    "id": 43,
+    "x": 48.69,
+    "y": 59.39,
+    "area": 40,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 18.0,
+    "elongation": 0.0,
+    "ecd": 7.136
+   },
+   {
+    "id": 44,
+    "x": 91.65,
+    "y": 59.13,
+    "area": 35,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 6.676
+   },
+   {
+    "id": 45,
+    "x": 26.56,
+    "y": 59.51,
+    "area": 23,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.412
+   },
+   {
+    "id": 46,
+    "x": 36.86,
+    "y": 59.85,
+    "area": 28,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 5.971
+   },
+   {
+    "id": 47,
+    "x": 15.7,
+    "y": 60.23,
+    "area": 22,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.293
+   },
+   {
+    "id": 48,
+    "x": 60.06,
+    "y": 60.84,
+    "area": 39,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 7.047
+   },
+   {
+    "id": 49,
+    "x": 71.15,
+    "y": 60.62,
+    "area": 27,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 15.0,
+    "elongation": 0.167,
+    "ecd": 5.863
+   },
+   {
+    "id": 50,
+    "x": 7.03,
+    "y": 60.94,
+    "area": 21,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.171
+   },
+   {
+    "id": 51,
+    "x": 80.83,
+    "y": 61.47,
+    "area": 32,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.383
+   },
+   {
+    "id": 52,
+    "x": 48.91,
+    "y": 70.17,
+    "area": 28,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 5.971
+   },
+   {
+    "id": 53,
+    "x": 61.81,
+    "y": 70.07,
+    "area": 26,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 15.0,
+    "elongation": 0.167,
+    "ecd": 5.754
+   },
+   {
+    "id": 54,
+    "x": 70.28,
+    "y": 70.01,
+    "area": 23,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 14.0,
+    "elongation": 0.167,
+    "ecd": 5.412
+   },
+   {
+    "id": 55,
+    "x": 82.81,
+    "y": 69.92,
+    "area": 26,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 14.0,
+    "elongation": 0.167,
+    "ecd": 5.754
+   },
+   {
+    "id": 56,
+    "x": 39.25,
+    "y": 70.56,
+    "area": 25,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.642
+   },
+   {
+    "id": 57,
+    "x": 91.69,
+    "y": 70.81,
+    "area": 30,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.18
+   },
+   {
+    "id": 58,
+    "x": 6.25,
+    "y": 71.74,
+    "area": 35,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.676
+   },
+   {
+    "id": 59,
+    "x": 25.5,
+    "y": 72.47,
+    "area": 25,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.642
+   },
+   {
+    "id": 60,
+    "x": 49.55,
+    "y": 80.92,
+    "area": 33,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 6.482
+   },
+   {
+    "id": 61,
+    "x": 59.7,
+    "y": 80.82,
+    "area": 31,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.283
+   },
+   {
+    "id": 62,
+    "x": 82.71,
+    "y": 81.48,
+    "area": 37,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 6.864
+   },
+   {
+    "id": 63,
+    "x": 5.92,
+    "y": 81.6,
+    "area": 31,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.283
+   },
+   {
+    "id": 64,
+    "x": 25.9,
+    "y": 82.29,
+    "area": 33,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 6.482
+   },
+   {
+    "id": 65,
+    "x": 70.74,
+    "y": 81.82,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 66,
+    "x": 38.28,
+    "y": 81.64,
+    "area": 16,
+    "length": 5.0,
+    "width": 4.0,
+    "perimeter": 10.0,
+    "elongation": 0.2,
+    "ecd": 4.514
+   },
+   {
+    "id": 67,
+    "x": 92.11,
+    "y": 82.71,
+    "area": 30,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.143,
+    "ecd": 6.18
+   },
+   {
+    "id": 68,
+    "x": 15.3,
+    "y": 83.24,
+    "area": 31,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.283
+   },
+   {
+    "id": 69,
+    "x": 5.74,
+    "y": 92.33,
+    "area": 34,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.58
+   },
+   {
+    "id": 70,
+    "x": 93.43,
+    "y": 92.56,
+    "area": 34,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.58
+   },
+   {
+    "id": 71,
+    "x": 28.12,
+    "y": 92.97,
+    "area": 21,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.171
+   },
+   {
+    "id": 72,
+    "x": 37.78,
+    "y": 92.97,
+    "area": 17,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 10.0,
+    "elongation": 0.0,
+    "ecd": 4.652
+   },
+   {
+    "id": 73,
+    "x": 58.68,
+    "y": 93.37,
+    "area": 27,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.863
+   },
+   {
+    "id": 74,
+    "x": 16.17,
+    "y": 93.93,
+    "area": 26,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.754
+   },
+   {
+    "id": 75,
+    "x": 49.19,
+    "y": 94.12,
+    "area": 32,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.383
+   },
+   {
+    "id": 76,
+    "x": 70.97,
+    "y": 95.19,
+    "area": 19,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 11.0,
+    "elongation": 0.0,
+    "ecd": 4.918
+   }
+  ]
+ },
+ "100": {
+  "est_dose": 73.4,
+  "count": 76,
+  "objects": [
+   {
+    "id": 1,
+    "x": 49.61,
+    "y": 4.69,
+    "area": 30,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.143,
+    "ecd": 6.18
+   },
+   {
+    "id": 2,
+    "x": 81.41,
+    "y": 4.63,
+    "area": 40,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 18.0,
+    "elongation": 0.0,
+    "ecd": 7.136
+   },
+   {
+    "id": 3,
+    "x": 6.25,
+    "y": 5.08,
+    "area": 26,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 14.0,
+    "elongation": 0.167,
+    "ecd": 5.754
+   },
+   {
+    "id": 4,
+    "x": 72.2,
+    "y": 5.12,
+    "area": 31,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.283
+   },
+   {
+    "id": 5,
+    "x": 92.42,
+    "y": 5.47,
+    "area": 27,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 5.863
+   },
+   {
+    "id": 6,
+    "x": 17.8,
+    "y": 5.08,
+    "area": 18,
+    "length": 5.0,
+    "width": 4.0,
+    "perimeter": 12.0,
+    "elongation": 0.2,
+    "ecd": 4.787
+   },
+   {
+    "id": 7,
+    "x": 39.52,
+    "y": 6.03,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 8,
+    "x": 27.93,
+    "y": 6.45,
+    "area": 20,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.046
+   },
+   {
+    "id": 9,
+    "x": 59.65,
+    "y": 8.32,
+    "area": 26,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.754
+   },
+   {
+    "id": 10,
+    "x": 15.96,
+    "y": 15.5,
+    "area": 26,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.754
+   },
+   {
+    "id": 11,
+    "x": 39.28,
+    "y": 15.11,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 12,
+    "x": 59.38,
+    "y": 15.23,
+    "area": 38,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 18.0,
+    "elongation": 0.143,
+    "ecd": 6.956
+   },
+   {
+    "id": 13,
+    "x": 92.73,
+    "y": 15.44,
+    "area": 26,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.754
+   },
+   {
+    "id": 14,
+    "x": 25.2,
+    "y": 15.82,
+    "area": 20,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.046
+   },
+   {
+    "id": 15,
+    "x": 82.42,
+    "y": 16.8,
+    "area": 24,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.528
+   },
+   {
+    "id": 16,
+    "x": 49.49,
+    "y": 16.82,
+    "area": 17,
+    "length": 5.0,
+    "width": 4.0,
+    "perimeter": 12.0,
+    "elongation": 0.2,
+    "ecd": 4.652
+   },
+   {
+    "id": 17,
+    "x": 5.37,
+    "y": 18.1,
+    "area": 24,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 14.0,
+    "elongation": 0.167,
+    "ecd": 5.528
+   },
+   {
+    "id": 18,
+    "x": 71.18,
+    "y": 19.58,
+    "area": 35,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.676
+   },
+   {
+    "id": 19,
+    "x": 62.31,
+    "y": 25.5,
+    "area": 33,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.482
+   },
+   {
+    "id": 20,
+    "x": 28.35,
+    "y": 26.65,
+    "area": 28,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.143,
+    "ecd": 5.971
+   },
+   {
+    "id": 21,
+    "x": 5.13,
+    "y": 27.21,
+    "area": 30,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.143,
+    "ecd": 6.18
+   },
+   {
+    "id": 22,
+    "x": 15.62,
+    "y": 26.56,
+    "area": 23,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.412
+   },
+   {
+    "id": 23,
+    "x": 40.2,
+    "y": 27.28,
+    "area": 37,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 18.0,
+    "elongation": 0.143,
+    "ecd": 6.864
+   },
+   {
+    "id": 24,
+    "x": 48.65,
+    "y": 27.26,
+    "area": 18,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 11.0,
+    "elongation": 0.0,
+    "ecd": 4.787
+   },
+   {
+    "id": 25,
+    "x": 71.57,
+    "y": 28.33,
+    "area": 31,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.143,
+    "ecd": 6.283
+   },
+   {
+    "id": 26,
+    "x": 92.8,
+    "y": 27.46,
+    "area": 28,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 5.971
+   },
+   {
+    "id": 27,
+    "x": 48.79,
+    "y": 36.27,
+    "area": 31,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.283
+   },
+   {
+    "id": 28,
+    "x": 16.88,
+    "y": 37.91,
+    "area": 23,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.412
+   },
+   {
+    "id": 29,
+    "x": 26.63,
+    "y": 38.3,
+    "area": 36,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.77
+   },
+   {
+    "id": 30,
+    "x": 70.1,
+    "y": 37.82,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 31,
+    "x": 60.65,
+    "y": 38.78,
+    "area": 30,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.18
+   },
+   {
+    "id": 32,
+    "x": 82.25,
+    "y": 38.6,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 33,
+    "x": 91.21,
+    "y": 38.87,
+    "area": 20,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.046
+   },
+   {
+    "id": 34,
+    "x": 27.64,
+    "y": 47.84,
+    "area": 21,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.167,
+    "ecd": 5.171
+   },
+   {
+    "id": 35,
+    "x": 60.68,
+    "y": 48.44,
+    "area": 37,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 18.0,
+    "elongation": 0.0,
+    "ecd": 6.864
+   },
+   {
+    "id": 36,
+    "x": 90.8,
+    "y": 48.18,
+    "area": 36,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 6.77
+   },
+   {
+    "id": 37,
+    "x": 3.91,
+    "y": 48.44,
+    "area": 23,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.412
+   },
+   {
+    "id": 38,
+    "x": 15.77,
+    "y": 48.55,
+    "area": 21,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.171
+   },
+   {
+    "id": 39,
+    "x": 38.54,
+    "y": 49.17,
+    "area": 33,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.482
+   },
+   {
+    "id": 40,
+    "x": 50.26,
+    "y": 48.83,
+    "area": 30,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.18
+   },
+   {
+    "id": 41,
+    "x": 70.64,
+    "y": 49.27,
+    "area": 31,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.143,
+    "ecd": 6.283
+   },
+   {
+    "id": 42,
+    "x": 83.36,
+    "y": 49.61,
+    "area": 34,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.58
+   },
+   {
+    "id": 43,
+    "x": 48.49,
+    "y": 59.52,
+    "area": 42,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 19.0,
+    "elongation": 0.0,
+    "ecd": 7.313
+   },
+   {
+    "id": 44,
+    "x": 91.71,
+    "y": 59.27,
+    "area": 36,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.77
+   },
+   {
+    "id": 45,
+    "x": 26.56,
+    "y": 59.38,
+    "area": 21,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.171
+   },
+   {
+    "id": 46,
+    "x": 36.83,
+    "y": 59.83,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 47,
+    "x": 15.56,
+    "y": 60.33,
+    "area": 23,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.167,
+    "ecd": 5.412
+   },
+   {
+    "id": 48,
+    "x": 60.12,
+    "y": 61.07,
+    "area": 40,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 18.0,
+    "elongation": 0.0,
+    "ecd": 7.136
+   },
+   {
+    "id": 49,
+    "x": 70.88,
+    "y": 60.61,
+    "area": 29,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 6.077
+   },
+   {
+    "id": 50,
+    "x": 7.03,
+    "y": 60.94,
+    "area": 21,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.0,
+    "ecd": 5.171
+   },
+   {
+    "id": 51,
+    "x": 80.77,
+    "y": 61.6,
+    "area": 34,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.58
+   },
+   {
+    "id": 52,
+    "x": 48.87,
+    "y": 70.08,
+    "area": 27,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.863
+   },
+   {
+    "id": 53,
+    "x": 61.97,
+    "y": 70.06,
+    "area": 28,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 5.971
+   },
+   {
+    "id": 54,
+    "x": 82.81,
+    "y": 69.92,
+    "area": 26,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 14.0,
+    "elongation": 0.167,
+    "ecd": 5.754
+   },
+   {
+    "id": 55,
+    "x": 39.13,
+    "y": 70.48,
+    "area": 23,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.167,
+    "ecd": 5.412
+   },
+   {
+    "id": 56,
+    "x": 70.28,
+    "y": 70.1,
+    "area": 22,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.293
+   },
+   {
+    "id": 57,
+    "x": 91.82,
+    "y": 70.73,
+    "area": 30,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.18
+   },
+   {
+    "id": 58,
+    "x": 6.48,
+    "y": 71.48,
+    "area": 34,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.58
+   },
+   {
+    "id": 59,
+    "x": 25.5,
+    "y": 72.24,
+    "area": 28,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.0,
+    "ecd": 5.971
+   },
+   {
+    "id": 60,
+    "x": 49.61,
+    "y": 80.86,
+    "area": 32,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.383
+   },
+   {
+    "id": 61,
+    "x": 59.77,
+    "y": 80.99,
+    "area": 30,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.18
+   },
+   {
+    "id": 62,
+    "x": 6.02,
+    "y": 81.64,
+    "area": 34,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.58
+   },
+   {
+    "id": 63,
+    "x": 70.8,
+    "y": 82.15,
+    "area": 32,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.143,
+    "ecd": 6.383
+   },
+   {
+    "id": 64,
+    "x": 82.68,
+    "y": 81.64,
+    "area": 36,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 18.0,
+    "elongation": 0.143,
+    "ecd": 6.77
+   },
+   {
+    "id": 65,
+    "x": 25.58,
+    "y": 82.31,
+    "area": 31,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 15.0,
+    "elongation": 0.143,
+    "ecd": 6.283
+   },
+   {
+    "id": 66,
+    "x": 38.28,
+    "y": 81.76,
+    "area": 17,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 10.0,
+    "elongation": 0.0,
+    "ecd": 4.652
+   },
+   {
+    "id": 67,
+    "x": 92.27,
+    "y": 82.73,
+    "area": 29,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.077
+   },
+   {
+    "id": 68,
+    "x": 15.65,
+    "y": 83.37,
+    "area": 35,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 17.0,
+    "elongation": 0.0,
+    "ecd": 6.676
+   },
+   {
+    "id": 69,
+    "x": 93.73,
+    "y": 92.25,
+    "area": 36,
+    "length": 7.0,
+    "width": 7.0,
+    "perimeter": 16.0,
+    "elongation": 0.0,
+    "ecd": 6.77
+   },
+   {
+    "id": 70,
+    "x": 5.65,
+    "y": 92.52,
+    "area": 35,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 17.0,
+    "elongation": 0.143,
+    "ecd": 6.676
+   },
+   {
+    "id": 71,
+    "x": 28.2,
+    "y": 93.04,
+    "area": 22,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 13.0,
+    "elongation": 0.0,
+    "ecd": 5.293
+   },
+   {
+    "id": 72,
+    "x": 37.62,
+    "y": 93.09,
+    "area": 19,
+    "length": 5.0,
+    "width": 5.0,
+    "perimeter": 11.0,
+    "elongation": 0.0,
+    "ecd": 4.918
+   },
+   {
+    "id": 73,
+    "x": 58.8,
+    "y": 93.43,
+    "area": 27,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.863
+   },
+   {
+    "id": 74,
+    "x": 16.2,
+    "y": 94.07,
+    "area": 27,
+    "length": 6.0,
+    "width": 6.0,
+    "perimeter": 14.0,
+    "elongation": 0.0,
+    "ecd": 5.863
+   },
+   {
+    "id": 75,
+    "x": 49.15,
+    "y": 94.29,
+    "area": 33,
+    "length": 7.0,
+    "width": 6.0,
+    "perimeter": 16.0,
+    "elongation": 0.143,
+    "ecd": 6.482
+   },
+   {
+    "id": 76,
+    "x": 70.88,
+    "y": 94.92,
+    "area": 22,
+    "length": 6.0,
+    "width": 5.0,
+    "perimeter": 12.0,
+    "elongation": 0.167,
+    "ecd": 5.293
+   }
+  ]
+ }
+};
+const names=["Command Center","Workbench","Reliability Lab","Claim Inspector","Scientific Report","Experiment Lab"];
+const secs=[...document.querySelectorAll("section")],nav=document.getElementById("nav");
+function go(i){secs.forEach(s=>s.classList.remove("on"));[...nav.children].forEach(x=>x.classList.remove("on"));secs[i].classList.add("on");nav.children[i].classList.add("on");secs[i].scrollIntoView({behavior:"smooth"})}
+names.forEach((n,i)=>{let b=document.createElement("button");b.className="navbtn";b.innerHTML=`<span>${n}</span><span>›</span>`;b.onclick=()=>go(i);nav.appendChild(b)});
+secs[0].classList.add("on");nav.children[0].classList.add("on");
+function toast(m){let t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+let dose=15,selected=null,deleted=new Set(),showGrains=true;
+let contour={color:"#19E3D2",idColor:"#FFE600",thickness:2,opacity:.95,style:"Solid",font:11};
+const gallery=document.getElementById("gallery");
+[15,40,100].forEach((d,i)=>{let f=document.createElement("figure");f.dataset.dose=d;
+f.innerHTML=`<span class="x">×</span><img src="assets/agent_${d}_color.png" alt="Dose ${d} simulated microscopy"><figcaption>dose ${d} · agent</figcaption>`;
+f.onclick=()=>{dose=d;selected=null;render()};gallery.appendChild(f)});
+function objects(){return DATA[String(dose)].objects.filter(o=>!deleted.has(dose+"-"+o.id))}
+function render(){
+ document.getElementById("baseImg").src=`assets/agent_${dose}_color.png`;
+ document.getElementById("insetImg").src=`assets/noisy_${dose}_color.png`;
+ document.getElementById("imgCount").textContent=`Image ${[15,40,100].indexOf(dose)+1} of 3 · dose ${dose} · est. ${DATA[String(dose)].est_dose}`;
+ document.getElementById("canvasTag").textContent=`Agent output · dose ${dose} · contours + IDs`;
+ [...gallery.children].forEach(f=>f.classList.toggle("on",+f.dataset.dose===dose));
+ const objs=objects();document.getElementById("segCount").textContent=objs.length;
+ document.getElementById("statusLine").textContent=`${objs.length} objects measured from code. Click a table row to highlight its contour.`;
+ drawOverlay(objs);drawTable(objs);
+}
+function drawOverlay(objs){
+ const svg=document.getElementById("overlay");const dash=contour.style==="Dashed"?"8 5":contour.style==="Dotted"?"2 5":"none";
+ svg.style.display=showGrains?"block":"none";
+ svg.innerHTML=objs.map(o=>{const cx=o.x*10,cy=o.y*6.2,rx=Math.max(14,o.width*4.2),ry=Math.max(11,o.length*3.4);
+ const sel=selected===o.id;
+ return `<g data-id="${o.id}" style="cursor:pointer" opacity="${contour.opacity}">
+ <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${sel?"#FF7A1A":contour.color}" stroke-width="${sel?contour.thickness+1.5:contour.thickness}" stroke-dasharray="${dash}"/>
+ ${document.getElementById("showIds").checked?`<text x="${cx}" y="${cy+3}" text-anchor="middle" font-size="${contour.font}" fill="${contour.idColor}" ${document.getElementById("idBg").checked?'paint-order="stroke" stroke="#000" stroke-width="3"':""}>${o.id}</text>`:""}</g>`}).join("");
+ svg.querySelectorAll("g").forEach(g=>g.onclick=()=>select(+g.dataset.id));
+}
+function drawTable(objs){
+ const tb=document.querySelector("#objTable tbody");
+ tb.innerHTML=objs.map(o=>`<tr data-id="${o.id}" class="${selected===o.id?"sel":""}"><td>${o.id}.000</td><td>${o.area.toFixed(3)}</td><td>${o.length.toFixed(3)}</td><td>${o.width.toFixed(3)}</td><td>${o.perimeter.toFixed(3)}</td><td>${o.elongation.toFixed(2)}</td><td>${o.ecd.toFixed(3)}</td></tr>`).join("");
+ tb.querySelectorAll("tr").forEach(r=>r.onclick=()=>select(+r.dataset.id));
+}
+function select(id){selected=id;render();const r=document.querySelector(`#objTable tr[data-id="${id}"]`);if(r)r.scrollIntoView({block:"nearest"})}
+function swatches(id,colors,key){const box=document.getElementById(id);
+ colors.forEach(c=>{let b=document.createElement("button");b.className="sw"+(contour[key]===c?" on":"");b.style.background=c;b.title=c;
+ b.onclick=()=>{contour[key]=c;[...box.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");render()};box.appendChild(b)})}
+swatches("contourColors",["#19E3D2","#16B8C5","#FFE600","#3FB97F","#E5484D","#9273E6","#FFFFFF"],"color");
+swatches("idColors",["#FFE600","#FFFFFF","#19E3D2","#FF7A1A","#E5484D","#3FB97F"],"idColor");
+document.getElementById("thickness").oninput=e=>{contour.thickness=+e.target.value;render()};
+document.getElementById("opacity").oninput=e=>{contour.opacity=e.target.value/100;render()};
+document.getElementById("contourStyle").onchange=e=>{contour.style=e.target.value;render()};
+document.getElementById("idFont").oninput=e=>{contour.font=+e.target.value;render()};
+document.getElementById("showIds").onchange=render;document.getElementById("idBg").onchange=render;
+document.getElementById("toggleGrains").onclick=e=>{showGrains=!showGrains;e.target.textContent=showGrains?"Hide Grain Visualization":"Show Grain Visualization";render()};
+document.getElementById("deleteSel").onclick=()=>{if(selected==null)return toast("Select an object first");deleted.add(dose+"-"+selected);toast("Object "+selected+" deleted. Use Reset to restore.");selected=null;render()};
+document.getElementById("resetBtn").onclick=()=>{deleted.clear();selected=null;render();toast("Analysis reset")};
+document.getElementById("clearGallery").onclick=()=>toast("Gallery kept: frozen demo images are required evidence");
+document.getElementById("cropBtn").onclick=()=>toast(selected?"Crop centred on object "+selected+" (demo view unchanged)":"Select an object to crop");
+document.getElementById("segmentPatches").onclick=()=>toast("Segmentation already measured: "+objects().length+" objects, threshold >0.35");
+document.getElementById("drawScale").onclick=()=>{document.getElementById("scaleBarLabel").textContent=document.getElementById("scaleLen").value+" px lattice";toast("Scale line set in px, simulated")};
+document.getElementById("setScale").onclick=()=>{document.getElementById("scaleOut").textContent=document.getElementById("scaleDirect").value+" px/pixel";toast("Scale updated, px units only")};
+document.getElementById("saveScale").onclick=()=>toast("Scale saved in demo state");
+document.getElementById("loadScale").onclick=()=>toast("Loaded scale 1.0000 px/pixel");
+document.getElementById("resetScale").onclick=()=>{document.getElementById("scaleDirect").value="1.000000";document.getElementById("scaleOut").textContent="1.0000 px/pixel";render()};
+document.getElementById("applyContour").onclick=()=>{render();toast("Contour changes applied")};
+document.getElementById("resetContour").onclick=()=>{contour={color:"#19E3D2",idColor:"#FFE600",thickness:2,opacity:.95,style:"Solid",font:11};render();toast("Contour defaults restored")};
+function download(name,text,type="text/plain"){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function stats(){const o=objects(),avg=k=>o.reduce((s,x)=>s+x[k],0)/o.length;
+ return `# MICRO-SHERLOCK statistical report (simulated, dose ${dose})\nObjects ${o.length}\nMean area ${avg("area").toFixed(2)} px2\nMean length ${avg("length").toFixed(2)} px\nMean width ${avg("width").toFixed(2)} px\nMean perimeter ${avg("perimeter").toFixed(2)} px\nMean elongation ${avg("elongation").toFixed(3)}\nMean ECD ${avg("ecd").toFixed(2)} px\nBenchmark n=90 agent PSNR 33.07 vs Gaussian 31.38, skeptic F1 0.919, false claims 540/540.\nLimits: simulated px units, no real scale/material claim.\n`}
+document.getElementById("statReport").onclick=()=>download("micro-sherlock-statistics.md",stats(),"text/markdown");
+document.getElementById("quickSave").onclick=()=>download("micro-sherlock-results.csv","id,area,length,width,perimeter,elongation,ecd\n"+objects().map(o=>[o.id,o.area,o.length,o.width,o.perimeter,o.elongation,o.ecd].join(",")).join("\n"),"text/csv");
+document.getElementById("saveResults").onclick=document.getElementById("quickSave").onclick;
+document.getElementById("recalc").onclick=()=>{render();toast("Parameters recalculated from measured objects")};
+document.getElementById("genPlots").onclick=()=>{go(5);toast("Plots: figures/gaps_ad_metrics.png, calibration.png, ablation.png")};
+document.getElementById("exportCoco").onclick=()=>download("micro-sherlock-coco.json",JSON.stringify({info:{description:"MICRO-SHERLOCK simulated segmentation",simulated:true},images:[{id:1,file_name:`agent_${dose}.png`,width:128,height:128}],annotations:objects().map(o=>({id:o.id,image_id:1,category_id:1,bbox:[o.x*1.28-o.width/2,o.y*1.28-o.length/2,o.width,o.length],area:o.area})),categories:[{id:1,name:"atom_column"}]},null,2),"application/json");
+const claims=[
+{status:"supported",verdict:"Supported",text:"Atom count is about 76",meas:"measured 76, tolerance ±6.08, seed 2000, dose 15",src:"Zhang et al. 2024 (local cited list)",alt:"artifact could mimic peaks"},
+{status:"unsupported",verdict:"Contradictory",text:"Atom count is about 110 (false)",meas:"measured 76, outside tolerance, rejected",src:"Zhang et al. 2024",alt:"none"},
+{status:"uncertain",verdict:"Inconclusive",text:"Lattice spacing is about 14 px",meas:"measured median ≈12.2 px, confidence <0.8, abstained",src:"Yang et al. 2024",alt:"spacing estimator bias"},
+{status:"supported",verdict:"Supported",text:"Dose regime is low",meas:"estimated dose proxy 18.4",src:"Gambini et al. 2023",alt:"read noise could mimic"}];
+const box=document.getElementById("claims"),insp=document.getElementById("inspector");
+claims.forEach(c=>{let d=document.createElement("div");d.className="claim "+c.status;d.innerHTML=`<span class="badge">${c.verdict}</span> — ${c.text}`;
+d.onclick=()=>{insp.innerHTML=`<h3>Claim Inspector</h3><p><b>Claim:</b> ${c.text}</p><p><b>Measurement:</b> ${c.meas}</p><p><b>Source:</b> ${c.src}</p><p><b>Alternative:</b> ${c.alt}</p><p><b>Provenance:</b> code, no LLM, simulated.</p>`};box.appendChild(d)});
+function exportReport(){download("micro-sherlock-report.md",stats(),"text/markdown")}
+document.getElementById("exportBtn").onclick=exportReport;document.getElementById("exportTop").onclick=exportReport;
+render();
+</script></body></html>

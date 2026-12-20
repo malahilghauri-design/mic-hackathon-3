@@ -1,0 +1,122 @@
+{
+  "agent": "rule-based dose-estimation agent, no LLM call, no true dose, no ground truth",
+  "calibration": "residual-variance to dose fitted on validation seeds 1000-1029 only",
+  "test_n": 90,
+  "summary": {
+    "Agent_estimated_dose": {
+      "psnr": 33.07161822804965,
+      "ssim": 0.9857025757630039,
+      "f1": 1.0
+    },
+    "B1_gaussian": {
+      "psnr": 31.380211031821254,
+      "ssim": 0.9795265912487564,
+      "f1": 1.0
+    },
+    "P1_known_dose": {
+      "psnr": 33.042850358353874,
+      "ssim": 0.9854438971864454,
+      "f1": 1.0
+    }
+  },
+  "mean_abs_log_dose_error": 0.17450115090968477,
+  "runtime_seconds": 8.53,
+  "sample_traces": [
+    {
+      "image": 0,
+      "true_dose": 15,
+      "estimated_dose": 18.4,
+      "trace": [
+        {
+          "step": "observe",
+          "residual_variance": 0.009397,
+          "image_mean": 0.1697
+        },
+        {
+          "step": "estimate",
+          "estimated_dose_proxy": 18.4,
+          "true_dose_given": false
+        },
+        {
+          "step": "decide",
+          "sigma": 1.123,
+          "sharpen": 0.3,
+          "policy": "sigma=1.0*(40/est_dose)^0.15"
+        },
+        {
+          "step": "act",
+          "method": "gaussian+unsharp",
+          "llm_call": false
+        },
+        {
+          "step": "verify",
+          "atom_count_detected": 76
+        }
+      ]
+    },
+    {
+      "image": 1,
+      "true_dose": 40,
+      "estimated_dose": 40.0,
+      "trace": [
+        {
+          "step": "observe",
+          "residual_variance": 0.004326,
+          "image_mean": 0.1713
+        },
+        {
+          "step": "estimate",
+          "estimated_dose_proxy": 40.0,
+          "true_dose_given": false
+        },
+        {
+          "step": "decide",
+          "sigma": 1.0,
+          "sharpen": 0.3,
+          "policy": "sigma=1.0*(40/est_dose)^0.15"
+        },
+        {
+          "step": "act",
+          "method": "gaussian+unsharp",
+          "llm_call": false
+        },
+        {
+          "step": "verify",
+          "atom_count_detected": 78
+        }
+      ]
+    },
+    {
+      "image": 2,
+      "true_dose": 100,
+      "estimated_dose": 75.5,
+      "trace": [
+        {
+          "step": "observe",
+          "residual_variance": 0.002293,
+          "image_mean": 0.1699
+        },
+        {
+          "step": "estimate",
+          "estimated_dose_proxy": 75.5,
+          "true_dose_given": false
+        },
+        {
+          "step": "decide",
+          "sigma": 0.909,
+          "sharpen": 0.3,
+          "policy": "sigma=1.0*(40/est_dose)^0.15"
+        },
+        {
+          "step": "act",
+          "method": "gaussian+unsharp",
+          "llm_call": false
+        },
+        {
+          "step": "verify",
+          "atom_count_detected": 77
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "system": "MICRO-SHERLOCK",
+  "input": {
+    "shape": [
+      128,
+      128
+    ],
+    "range": [
+      0.0,
+      1.663307189868028
+    ],
+    "modality": "simulated STEM-like",
+    "scale": "px only"
+  },
+  "measurements": {
+    "atom_count": 76,
+    "spacing_px": 12.042,
+    "vacancy_rate": 0.0617,
+    "est_dose_proxy": 18.4,
+    "segments": 76,
+    "foreground_fraction": 0.131
+  },
+  "reliability": {
+    "ood_score": 0.9225,
+    "ood_flag": true,
+    "uncertainty_estimate": 0.4698,
+    "confidence_note": "model confidence is a score, uncertainty is residual-based, calibration is measured ECE on frozen test; they are not interchangeable",
+    "image_quality": {
+      "residual_variance": 0.009397,
+      "est_dose_proxy": 18.4
+    }
+  },
+  "evidence": [
+    {
+      "claim": "atom count is about 76",
+      "supported": true,
+      "model_confidence": 0.95,
+      "evidence": {
+        "measured": 76.0,
+        "tolerance": 6.08
+      },
+      "literature": "Zhang et al. 2024, denoising before STEM recognition, Gaussian and NLM filters",
+      "retrieval_score": 0.4,
+      "alternative": "artifact or shifted acquisition could mimic this measurement",
+      "next_measurement": "re-acquire at known dose/scale or compare a second field of view"
+    },
+    {
+      "claim": "lattice spacing is about 12.0 px",
+      "supported": true,
+      "model_confidence": 0.946,
+      "evidence": {
+        "measured": 12.042,
+        "tolerance": 1.5
+      },
+      "literature": "Yang et al. 2024, DIVAESR low-dose iDPC-STEM, PSNR SSIM gains",
+      "retrieval_score": 0.4,
+      "alternative": "artifact or shifted acquisition could mimic this measurement",
+      "next_measurement": "re-acquire at known dose/scale or compare a second field of view"
+    },
+    {
+      "claim": "dose regime is low",
+      "supported": true,
+      "model_confidence": 0.95,
+      "evidence": {
+        "measured": 1.0,
+        "tolerance": 0.5
+      },
+      "literature": "Gambini et al. 2023, low-dose STEM autoencoder, Poisson noise benchmarking",
+      "retrieval_score": 0.6364,
+      "alternative": "artifact or shifted acquisition could mimic this measurement",
+      "next_measurement": "re-acquire at known dose/scale or compare a second field of view"
+    }
+  ],
+  "cannot_conclude": "chemical identity, real specimen structure, material properties, or causation; simulated/px units unless scale and modality supplied",
+  "provenance": {
+    "measurements_from": "code: agent_denoise+detect+segment",
+    "llm_call": false,
+    "trace": [
+      {
+        "step": "observe",
+        "residual_variance": 0.009397,
+        "image_mean": 0.1697
+      },
+      {
+        "step": "estimate",
+        "estimated_dose_proxy": 18.4,
+        "true_dose_given": false
+      },
+      {
+        "step": "decide",
+        "sigma": 1.123,
+        "sharpen": 0.3,
+        "policy": "sigma=1.0*(40/est_dose)^0.15"
+      },
+      {
+        "step": "act",
+        "method": "gaussian+unsharp",
+        "llm_call": false
+      },
+      {
+        "step": "verify",
+        "atom_count_detected": 76
+      }
+    ]
+  }
+}

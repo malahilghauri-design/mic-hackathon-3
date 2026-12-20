@@ -1,0 +1,16 @@
+{
+  "protocol": "frozen seeds 2000-2089, simulated, n=90 images, 540 claims",
+  "ablation": {
+    "full_claim_accuracy": 0.9056,
+    "no_skeptic_accept_all_accuracy": 0.5,
+    "full_psnr": 33.07,
+    "no_denoising_psnr": 25.22
+  },
+  "genuine_failure_case": {
+    "condition": "contrast_shift",
+    "psnr": 22.35,
+    "in_distribution_psnr_reference": 33.2,
+    "flagged": true,
+    "lesson": "contrast shift collapses PSNR; system must flag, not confidently interpret"
+  }
+}
