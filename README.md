@@ -1,7 +1,7 @@
 # MICRO-SHERLOCK: Evidence-First Microscopy Reliability for Low-Dose STEM-Like Images
 
-ML for Microscopy Hackathon 3 submission package by Malahil Ghauri (solo).
-Deadline 18 Dec 2026 09:59 PKT (17 Dec 2026 11:59 PM EST). Final numbers: agent PSNR 33.07 dB vs Gaussian 31.38 dB, Dice 0.946, 900-claim skeptic F1 0.919, accuracy 0.940, all 540 false claims caught. Simulated data only.
+ML for Microscopy Hackathon 3 project package by Malahil Ghauri (solo). The hackathon deadline was 18 Dec 2026 09:59 PKT; a confirmed submission is not claimed here.
+Final numbers: agent PSNR 33.0716 dB vs Gaussian 31.3802 dB, Dice 0.9459, 900-claim skeptic F1 0.919, accuracy 0.940, all 540 false claims caught. Simulated data only, n=90 frozen test images.
 
 ## Problem
 High electron dose damages specimens. Low dose means Poisson noise, and denoising that is tuned for one dose can over-smooth at another. Recent work attacks this with autoencoders and deep models (Gambini et al. 2023; Yang et al. 2024). Those need training data and compute. Question here: how far does a transparent, dose-aware classical filter get, measured honestly against baselines and an oracle?
@@ -39,7 +39,7 @@ Simulated data only. No real STEM images, no deep model, no claim of beating pub
 ## Agent upgrade, judge audit round
 Rule-based dose-estimation agent (src/agent.py): observes residual variance, estimates dose proxy without true dose or ground truth, decides sigma, acts with Gaussian plus unsharp, verifies atom count. No LLM call. Calibration fitted on validation seeds 1000 to 1029 only. Frozen test n=90: Agent PSNR 33.07 dB, SSIM 0.9857, atom F1 1.0000, against B1 Gaussian 31.38 dB and known-dose P1 33.04 dB. Agent matches known-dose P1 within noise, that small difference is not claimed as a real gain. Mean absolute log dose error 0.175. Sample traces in results/agent_results.json. Interactive demo in demo/index.html replays measured examples, dose slider, before and after, agent trace, metrics table. It does not run a live model.
 
-Demo: open demo/index.html. Agent: python3 src/agent.py. Judge audit: docs/JUDGE-AUDIT.md. Miro titles: docs/MIRO-TITLES-NEEDED.md.
+Demo: open `demo/index.html` locally, or view the raw file at https://raw.githubusercontent.com/malahilghauri-design/mic-hackathon-3/main/demo/index.html . The demo embeds its measured example images, replays saved results, and does not run a live model. Agent: python3 src/agent.py. Judge audit: docs/JUDGE-AUDIT.md. Miro titles: docs/MIRO-TITLES-NEEDED.md.
 
 ## MIRA-lite + MAT-GUARD upgrade (17 Dec 2026, researched-project round)
 Crowded denoising alone is not the pitch now. MIRA-lite is an evidence-constrained
@@ -201,4 +201,4 @@ mapping claim to evidence file, reproducible one-command runs
 (src/experiment.py, src/benchmark.py, src/gaps_ad.py), repo docs
 PRD/ARCHITECTURE/RULES/DESIGN/TASK/MEMORY. Limitations: simulated data only,
 no deep-model baseline, no real STEM, exact Miro challenge title unverified,
-public repo/video/submission still hers. Local only, nothing pushed.
+submission unconfirmed and not claimed. This repository is public; the demo images are embedded in demo/index.html because the snapshot push carries text files only.
